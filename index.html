@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nuvantia Software</title>
+<link rel="icon" type="image/svg+xml" href="brand/nuvantia-simbolo.svg">
+<meta name="description" content="Páginas web y agenda de citas con recordatorios por WhatsApp para negocios de Monterrey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Producto: página web + agenda de citas con recordatorios por WhatsApp para negocios de Monterrey.
+   Carácter: puntual, de oficio, de trato directo.
+   Mundo: la libreta de citas del mostrador. Papel cálido, renglones finos, horas en columna, tinta oscura, sello verde de "confirmó".
+   Momentos: la agenda del día en el hero y la tarjeta de precio.
+   Firma: el renglón de agenda (hora a la izquierda, línea fina, contenido) repetido en pasos, precios y preguntas. */
+:root{--bg:#f7f4ee;--card:#fff;--alt:#efeae0;--ink:#1c2421;--ink2:#4d5a55;--ink3:#4d5a55;--line:rgba(28,36,33,.1);--ac:#1f6f5c;--ac2:#185a4a;--acs:#e3eee8;--r:16px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:500}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.band{padding:96px 0}
+.band.alt{background:var(--alt)}
+.head{max-width:40rem;margin-bottom:48px}
+.head p{margin-top:16px}
+.lead{font-size:19px;color:var(--ink2);max-width:36rem}
+.t2{color:var(--ink2)}
+.t3{color:var(--ink3);font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.grid3{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.card.ac{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.card h3+p{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:500;transition:background .16s var(--ease)}
+.btn:hover{background:var(--ac2)}
+.btn2{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;transition:border-color .16s var(--ease)}
+.btn2:hover{border-color:rgba(31,27,22,.3)}
+.btn:focus-visible,.btn2:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border-radius:8px;background:var(--acs);color:var(--ac2)}
+.check{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.check li{display:grid;grid-template-columns:20px 1fr;gap:12px;color:var(--ink2)}
+.check li::before{content:"";width:12px;height:7px;border-left:1.5px solid var(--ac);border-bottom:1.5px solid var(--ac);transform:rotate(-45deg);margin:7px 0 0 4px}
+/* Firma: renglón de agenda */
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row>.h{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:15px;padding-top:2px}
+.row p{color:var(--ink2);margin-top:4px}
+.row .p{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:500}
+.row.precio{grid-template-columns:1fr auto}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:24px}
+.price+.price{margin-top:8px}.price+.price b{font-size:26px}.tag+h3{margin-top:16px}.grid2+.t3,.grid2+.card,.rows+.grid2{margin-top:24px}.rows+.grid2{margin-top:48px}
+.price b{font-size:44px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink3);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--ink2);max-width:42rem}
+/* Barra y hero */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+h1,h2,h3,.logo{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em}.logo{font-weight:700;text-decoration:none;font-size:19px}.logo b{color:var(--ac)}.logo svg{display:block;height:34px;width:auto}
+.logo span{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.nav{display:flex;gap:24px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink2)}
+.nav a:hover{color:var(--ink)}
+.top .btn{height:40px;padding:0 16px}
+.hero{padding:64px 0 96px}
+.hero .wrap{display:grid;gap:48px;grid-template-columns:1.05fr .95fr;align-items:center}
+.hero .lead{margin-top:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;color:var(--ink3);font-size:14px}
+.agenda{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 48px -32px rgba(31,27,22,.35)}
+.agenda header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.agenda header b{font-weight:500}
+.cita{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cita:last-of-type{border-bottom:0}
+.cita .h{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:15px}
+.cita small{display:block;color:var(--ink3);font-size:13px}
+.cita.libre{color:var(--ink3)}
+.est{font-size:13px;color:var(--ink3);white-space:nowrap}
+.est.ok{color:var(--ac2);background:var(--acs);padding:3px 8px;border-radius:6px}
+.wa{margin-top:16px;background:#f1efe9;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink2)}
+.wa b{display:block;font-weight:500;color:var(--ink);font-size:13px;margin-bottom:4px}
+.movil{display:none}
+footer{padding:48px 0 120px;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}footer a{color:inherit}
+.legal .wrap{max-width:44rem}.legal h1{font-size:clamp(32px,5vw,44px)}.legal h1+p{margin-top:12px}
+.legal h2{font-size:22px;margin:40px 0 12px}.legal p,.legal li{color:var(--ink2)}.legal p+p{margin-top:12px}
+.legal ul{padding-left:20px;display:grid;gap:8px}.legal ul+p{margin-top:12px}.legal b{color:var(--ink);font-weight:500}.legal .btn2{margin-top:32px}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .nav{display:none}
+  .band{padding:72px 0}
+  .card{padding:24px}
+  .row{grid-template-columns:72px 1fr;gap:16px}
+  .movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
+  .movil .btn{flex:1}
+  .top .btn{display:none}
+  .movil{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
+  .movil.ver{opacity:1;pointer-events:auto;transform:none}
+}
+/* Maquetas de "Qué es Turni" */
+.mk-fig{margin:0}
+.mk-fig figcaption{margin-top:20px;max-width:34rem}
+.mk-fig figcaption p{margin-top:6px}
+.mk-trio{margin-top:64px;align-items:start}
+.mk-nota{margin-top:32px}
+.mk-win{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -32px rgba(31,27,22,.35)}
+.mk-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-bottom:1px solid var(--line);background:#faf8f4}
+.mk-bar i{width:9px;height:9px;border-radius:50%;background:rgba(31,27,22,.14)}
+.mk-bar span{margin-left:10px;font-size:12px;color:var(--ink3)}
+.mk-dash{padding:24px}
+.mk-dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:20px}
+.mk-dhead>div:first-child b{display:block;font-weight:500;font-size:20px}
+.mk-kpis{display:flex;gap:8px}
+.mk-kpis div{border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:96px}
+.mk-kpis b{display:block;font-size:22px;font-weight:500;line-height:1.2}
+.mk-kpis span{font-size:12px;color:var(--ink3)}
+.mk-cal{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:8px}
+.mk-hrs{display:grid;grid-template-rows:repeat(4,64px);padding-top:32px}
+.mk-hrs span{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;grid-row:auto}
+.mk-col{position:relative;height:288px;border-left:1px solid var(--line);padding-left:8px}
+.mk-col>b{display:block;height:32px;font-weight:500;font-size:14px}
+.ev{position:absolute;left:8px;right:0;top:calc(32px + var(--y)*64px);height:calc(var(--h)*64px - 6px);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;overflow:hidden}
+.ev small{display:block;font-size:12px}
+.ev.ok{background:var(--acs);color:var(--ac2)}
+.ev.pen{background:#f1ebdf;color:#6b5a3e}
+.ev.free{border:1px dashed rgba(31,27,22,.18);color:var(--ink3)}
+.mk-site{padding:16px;display:grid;gap:8px}
+.mk-img{height:96px;border-radius:10px;background:linear-gradient(180deg,#e9e2d4,#ddd3c1)}
+.mk-site>b{font-weight:500;font-size:17px;margin-top:4px}
+.mk-stars{font-size:13px;color:#b8892d}
+.mk-stars em{font-style:normal;color:var(--ink3);font-size:12px}
+.mk-lines{display:grid;gap:6px}
+.mk-lines i{display:block;height:7px;border-radius:4px;background:rgba(31,27,22,.08)}
+.mk-cta{display:block;text-align:center;background:var(--ac);color:#fff;border-radius:8px;padding:9px;font-size:13px;font-weight:500;margin-top:4px}
+.mk-phone{width:min(100%,260px);margin:0 auto;border:8px solid #2a2622;border-radius:32px;background:var(--card);box-shadow:0 24px 48px -32px rgba(31,27,22,.45)}
+.mk-scr{padding:20px 16px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.mk-scr>b{font-weight:500;font-size:16px}
+.mk-chips,.mk-times{display:flex;flex-wrap:wrap;gap:6px}
+.mk-chips span,.mk-times span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-variant-numeric:tabular-nums}
+.mk-chips .on,.mk-times .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.mk-times .off{color:rgba(31,27,22,.5);text-decoration:line-through}
+.mk-chat .mk-scr{background:#efe9df;border-radius:24px}
+.mk-msg{background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:88%}
+.mk-msg small{display:block;text-align:right;font-size:11px;color:var(--ink3)}
+.mk-msg.yo{align-self:flex-end;background:#d9f0dc}
+.mk-scroll{overflow-x:auto}
+.mk-img-real{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.mk-panel figcaption{margin:0 0 24px}
+.mk-cli{margin-top:72px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+.mk-cli-txt p{margin-top:6px}
+.ip-row{display:flex;justify-content:space-between;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 48px;margin:0 -24px -36px}
+.ip-row figure{margin:0;flex:0 0 190px;scroll-snap-align:start}
+.ip{position:relative;padding:7px;border-radius:36px;background:#1d1d1f;box-shadow:inset 0 0 0 1.5px #48484a,0 0 0 1px #0d0d0e,0 28px 44px -28px rgba(31,27,22,.55)}
+.ip img{display:block;width:100%;height:auto;border-radius:29px}
+.ip::before{content:"";position:absolute;top:12px;left:50%;width:56px;height:17px;margin-left:-28px;border-radius:10px;background:#000}
+.ip::after{content:"";position:absolute;bottom:11px;left:50%;width:62px;height:4px;margin-left:-31px;border-radius:3px;background:rgba(0,0,0,.8)}
+.ip-row figcaption{margin-top:12px;font-size:14px;color:var(--ink2);text-align:center}
+@media(max-width:1000px){.mk-cli{grid-template-columns:1fr;gap:24px}.ip-row{justify-content:flex-start}}
+@media(max-width:700px){.mk-img-real{width:820px;max-width:none}.ip-row{gap:16px;margin-right:-20px;padding-right:20px}.ip-row figure{flex-basis:170px}}
+@media(max-width:600px){.mk-dash{padding:16px}.mk-cal{grid-template-columns:40px repeat(2,minmax(0,1fr))}.mk-c3{display:none}.mk-kpis div{min-width:0;padding:6px 10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
+    <div class="nav"><a href="turni.html">Turni</a><a href="#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
+    <a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Página web y agenda de citas para negocios de Monterrey</h1>
+      <p class="lead">Tus clientes ya te encuentran en Google Maps. Te hacemos la página, te instalamos una agenda que manda recordatorios por WhatsApp y te la mantenemos cada mes.</p>
+      <div class="acts">
+        <a class="btn" href="https://wa.me/52WHATSAPP?text=Hola%2C%20quiero%20ver%20c%C3%B3mo%20se%20ver%C3%ADa%20la%20p%C3%A1gina%20de%20mi%20negocio">Escríbenos por WhatsApp</a>
+        <a class="btn2" href="#paquetes">Ver paquetes y precios</a>
+      </div>
+      <div class="facts"><span>Lista en unos 7 días</span><span>Soporte cada mes</span><span>Sin contrato forzoso</span></div>
+    </div>
+    <div class="agenda" aria-label="Ejemplo de agenda de una barbería">
+      <header><b>Agenda · jueves</b><span class="t3">Barbería de ejemplo</span></header>
+      <div class="cita"><span class="h">10:00</span><span>Corte<small>Luis M.</small></span><span class="est ok">Confirmó</span></div>
+      <div class="cita"><span class="h">10:45</span><span>Arreglo de barba<small>Jorge R.</small></span><span class="est ok">Confirmó</span></div>
+      <div class="cita"><span class="h">11:30</span><span>Corte y barba<small>Iván P.</small></span><span class="est">Recordatorio enviado</span></div>
+      <div class="cita libre"><span class="h">12:15</span><span>Libre<small>Se puede apartar en línea</small></span><span class="est">—</span></div>
+      <div class="wa"><b>WhatsApp · 9:00</b>Hola Iván, te esperamos hoy a las 11:30. Responde 1 para confirmar o 2 para cambiar tu hora.</div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="problema">
+  <div class="wrap">
+    <div class="head"><h2>Tienes reseñas, pero tus clientes no tienen dónde apartar</h2></div>
+    <div class="grid3">
+      <div class="card"><h3>Te buscan en Maps y no encuentran más</h3><p class="t2">Ven tus estrellas y luego no hay precios, horarios ni cómo apartar; muchos se van con el de al lado.</p></div>
+      <div class="card"><h3>Las citas se pierden en el chat</h3><p class="t2">Contestas WhatsApp entre cliente y cliente, se cruzan horarios y en la noche nadie responde.</p></div>
+      <div class="card"><h3>Las faltas cuestan</h3><p class="t2">Cada cliente que no llega es una hora pagada a nadie; un recordatorio el mismo día ayuda a que lleguen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="que-es">
+  <div class="wrap">
+    <div class="head"><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Estas son pantallas reales de Turni, con un negocio de ejemplo.</p></div>
+
+    <figure class="mk-fig mk-panel">
+      <figcaption><h3>Lo que ves tú</h3><p class="t2">La semana de tu negocio en una pantalla: cada cita con su hora, el cliente y con quién es. Desde la compu o el celular.</p></figcaption>
+      <div class="mk-win">
+        <div class="mk-bar"><i></i><i></i><i></i><span>Panel de Turni · Agenda</span></div>
+        <div class="mk-scroll"><img class="mk-img-real" src="img/cupo/panel-semana.webp" width="1600" height="583" alt="Agenda semanal de Turni de una barbería de ejemplo: citas de lunes a sábado, cada una con hora, cliente y barbero"></div>
+      </div>
+    </figure>
+
+    <div class="mk-cli">
+      <div class="mk-cli-txt">
+        <h3>Lo que ve tu cliente</h3>
+        <p class="t2">Abre tu enlace desde Google, Instagram o WhatsApp y aparta solo, sin crear cuenta. También puede agendar platicando por chat.</p>
+      </div>
+      <div class="ip-row">
+        <figure><div class="ip"><img src="img/cupo/iphone-inicio.webp" width="585" height="1266" loading="lazy" alt="Página de reserva de la barbería de ejemplo en un iPhone, con datos de contacto y la opción de elegir barbero"></div><figcaption>Elige con quién</figcaption></figure>
+        <figure><div class="ip"><img src="img/cupo/iphone-hora.webp" width="585" height="1266" loading="lazy" alt="Selección de día y hora en el iPhone; las horas ocupadas aparecen tachadas"></div><figcaption>Escoge día y hora</figcaption></figure>
+        <figure><div class="ip"><img src="img/cupo/iphone-listo.webp" width="585" height="1266" loading="lazy" alt="Pantalla de cita apartada con fecha, hora, barbero y dirección"></div><figcaption>Recibe su confirmación</figcaption></figure>
+        <figure><div class="ip"><img src="img/cupo/iphone-whatsapp.webp" width="585" height="1266" loading="lazy" alt="Ejemplo de recordatorio por WhatsApp: el cliente responde 1 y su cita queda confirmada"></div><figcaption>Y su recordatorio</figcaption></figure>
+      </div>
+    </div>
+    <p class="t3 mk-nota">El panel y las tres primeras pantallas son capturas reales de Turni con un negocio y clientes de ejemplo. El recordatorio por WhatsApp es una maqueta.</p>
+  </div>
+</section>
+
+<section class="band" id="paquetes">
+  <div class="wrap">
+    <div class="head"><h2>Dos paquetes, precios claros</h2><p class="lead">La página se paga una vez, más una anualidad de dominio y hosting. Turni lleva mensualidad porque trabaja todos los días. Todos los precios incluyen IVA.</p></div>
+    <div class="grid2">
+      <div class="card"><h3>Página web</h3><p class="t2">Para aparecer bien en Google y recibir clientes por WhatsApp.</p><div class="price"><b>$4,000</b><span class="t3">una vez, con el primer año de dominio y hosting</span></div><div class="price"><b>$2,000</b><span class="t3">al año desde el segundo año, para renovar dominio y hosting</span></div><ul class="check"><li>Página adaptada a celular con servicios, precios, horarios y ubicación</li><li>Dominio .com.mx, hosting y certificado de seguridad</li><li>Botón directo a tu WhatsApp</li><li>Perfil de Google Maps corregido y ligado a tu página</li><li>Soporte opcional: $579 al mes con 2 cambios y reporte, o $250 por cambio suelto</li></ul></div>
+      <div class="card ac"><h3>Página + agenda Turni</h3><p class="t2">Para negocios que trabajan con cita: barberías, salones, uñas, dentistas, consultorios, veterinarias y fisioterapia.</p><div class="price"><b>$6,000</b><span class="t3">instalación</span></div><div class="price"><b>$1,159</b><span class="t3">al mes por sucursal</span></div><p class="t3"><a href="fundadores.html">Primer mes gratis con el programa de fundadores →</a></p><ul class="check"><li>Todo lo del paquete Página web, con hosting y soporte incluidos en la mensualidad</li><li>Tus clientes apartan desde tu página o Google, a cualquier hora</li><li>Recordatorios y confirmaciones automáticos por WhatsApp</li><li>Lista de clientes con su historial de visitas</li><li>La dejamos configurada con tus servicios, horarios y empleados</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="cupo">
+  <div class="wrap">
+    <div class="head"><h2>Una agenda que trabaja mientras tú atiendes</h2><p class="lead">Turni es nuestro sistema de citas. No es una app que configuras solo: te la dejamos funcionando y te la seguimos atendiendo.</p></div>
+    <div class="grid2">
+      <div class="card"><h3>Citas a cualquier hora</h3><p class="t2">Tus clientes eligen servicio, persona y hora libre sin escribirte.</p></div>
+      <div class="card"><h3>Recordatorio por WhatsApp</h3><p class="t2">Le llega a tu cliente el día de su cita y confirma con una respuesta.</p></div>
+      <div class="card"><h3>Varios empleados</h3><p class="t2">Cada silla, doctor o estilista con su propio horario.</p></div>
+      <div class="card"><h3>Faltas a la vista</h3><p class="t2">Ves quién confirmó, quién faltó y cuántas citas recuperaste en el mes.</p></div>
+    </div>
+    <div class="card"><h3>La cuenta de las faltas</h3><p class="t2">Si se te pierden 8 citas al mes y cobras $350 por cita, son $2,800 al mes. Si los recordatorios evitan la mitad, recuperas $1,400. Turni cuesta $1,159 al mes.</p></div>
+  </div>
+</section>
+
+<section class="band" id="extras">
+  <div class="wrap">
+    <div class="head"><h2>Extras</h2><p class="lead">Se pagan una sola vez junto con la instalación, salvo donde dice al mes. IVA incluido.</p></div>
+    <ul class="rows">
+      <li class="row precio"><div><h3>Página adicional</h3><p>Galería, equipo, promociones o una página por servicio</p></div><span class="p">$450</span></li>
+      <li class="row precio"><div><h3>Logo sencillo</h3><p>3 propuestas y archivos listos para redes</p></div><span class="p">$950</span></li>
+      <li class="row precio"><div><h3>Google Business a fondo</h3><p>Fotos, servicios, horarios y primeras publicaciones</p></div><span class="p">$600</span></li>
+      <li class="row precio"><div><h3>Menú o catálogo digital</h3><p>Con precios y fácil de actualizar</p></div><span class="p">$600</span></li>
+      <li class="row precio"><div><h3>Sitio bilingüe</h3><p>Español e inglés</p></div><span class="p">$700</span></li>
+      <li class="row precio"><div><h3>Sucursal adicional en Turni</h3><p>Configuración e instalación, más $1,159 al mes por sucursal</p></div><span class="p">$1,750</span></li>
+      <li class="row precio"><div><h3>Correo con tu dominio</h3><p>contacto@tunegocio.mx</p></div><span class="p">$60 al mes</span></li>
+      <li class="row precio"><div><h3>Cambio suelto</h3><p>Sin soporte mensual: un cambio de textos, precios, horarios o fotos</p></div><span class="p">$250</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="como">
+  <div class="wrap">
+    <div class="head"><h2>De tu maqueta a tu página publicada</h2></div>
+    <ol class="rows">
+      <li class="row"><span class="h">Primero</span><div><h3>Te mandamos tu maqueta</h3><p>Ves tu página ya armada, con tu nombre y tus reseñas de Google, antes de pagar nada.</p></div></li>
+      <li class="row"><span class="h">Si te gusta</span><div><h3>La ajustamos a tu negocio</h3><p>Nos dices qué cambiar y qué paquete te conviene.</p></div></li>
+      <li class="row"><span class="h">Anticipo</span><div><h3>Arrancamos</h3><p>Con el 50% de la instalación empezamos a trabajar.</p></div></li>
+      <li class="row"><span class="h">Día 7</span><div><h3>Entrega</h3><p>Revisas tu página, liquidas el otro 50% y la publicamos. Con Turni son unas 2 semanas porque incluye configurar tu agenda.</p></div></li>
+      <li class="row"><span class="h">Cada mes</span><div><h3>Te acompañamos</h3><p>Con Turni o con soporte: cambios, reporte y ayuda. Se paga por adelantado.</p></div></li>
+    </ol>
+    <div class="grid2">
+      <div class="card"><h3>Mensualidad por adelantado</h3><p>Turni y el soporte se pagan mes por mes, o 3 meses con 5% menos o el año con 15% menos.</p></div>
+      <div class="card"><h3>Sin contrato forzoso</h3><p>Te avisamos 5 días antes de cada cobro y puedes cancelar cuando quieras. Si un pago se atrasa, el sitio se pausa hasta ponerte al corriente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preguntas">
+  <div class="wrap">
+    <div class="head"><h2>Lo que más nos preguntan</h2></div>
+    <div class="grid3">
+      <div class="card">
+        <details><summary>¿Necesito saber de computadoras?</summary><p>No. Te lo dejamos funcionando y te enseñamos a usarlo. Para cambios, nos avisas.</p></details>
+      </div>
+      <div class="card">
+        <details><summary>Ya tengo Facebook e Instagram, ¿para qué una página?</summary><p>Un perfil completo en Google, ligado a tu página, ayuda a que te encuentren y te elijan. Las redes siguen sirviendo; la página es donde tus clientes encuentran precios, horarios y cómo agendar sin preguntarte.</p></details>
+      </div>
+      <div class="card">
+        <details><summary>¿Cuánto tarda?</summary><p>Unos 7 días desde el anticipo para la página y alrededor de 2 semanas con Turni, porque incluye configurar tu agenda.</p></details>
+      </div>
+      <div class="card">
+        <details><summary>¿Tengo que pagar cada mes?</summary><p>Solo si tienes Turni o contratas soporte. La página sola incluye el primer año de dominio, hosting y certificado de seguridad; desde el segundo año son $2,000 al año. Turni incluye hosting, 2 cambios al mes, reporte, la agenda y los recordatorios por WhatsApp.</p></details>
+      </div>
+      <div class="card">
+        <details><summary>¿Puedo empezar con la página y después agregar Turni?</summary><p>Sí. Pagas la diferencia de instalación y empiezas a pagar la mensualidad de Turni, que ya incluye tu hosting.</p></details>
+      </div>
+      <div class="card">
+        <details><summary>¿Y si me arrepiento después de pagar?</summary><p>Si cancelas antes de que empecemos a trabajar, te devolvemos el anticipo completo. Ya que arrancamos, el anticipo cubre el trabajo hecho y no se devuelve.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contacto">
+  <div class="wrap">
+    <div class="head"><h2>Mándanos el nombre de tu negocio</h2><p class="lead">En 48 horas te mandamos cómo se vería tu página con tus reseñas de Google.</p></div>
+    <a class="btn" href="https://wa.me/52WHATSAPP?text=Hola%2C%20este%20es%20mi%20negocio%3A%20">Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Nuvantia · Páginas web y citas para negocios de Monterrey, San Pedro, San Nicolás, Guadalupe, Apodaca y Santa Catarina. Precios en pesos mexicanos, IVA incluido.</p>
+    <p>[PENDIENTE: nombre completo] · Guadalupe, Nuevo León · [PENDIENTE: correo del negocio] · [PENDIENTE: teléfono del negocio]</p>
+    <p><a href="aviso-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="estilos.html">Estilos de página</a></p>
+  </div>
+</footer>
+<div class="movil"><a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos por WhatsApp</a></div>
+<script>(function(){var h=document.querySelector('.hero'),m=document.querySelector('.movil');if(!m)return;if(!h||!('IntersectionObserver' in window)){m.classList.add('ver');return}new IntersectionObserver(function(e){m.classList.toggle('ver',!e[0].isIntersecting)}).observe(h)})();</script>
+</body>
+</html>

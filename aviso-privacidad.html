@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nuvantia Software</title>
+<link rel="icon" type="image/svg+xml" href="brand/nuvantia-simbolo.svg">
+<meta name="description" content="Páginas web y agenda de citas con recordatorios por WhatsApp para negocios de Monterrey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Producto: página web + agenda de citas con recordatorios por WhatsApp para negocios de Monterrey.
+   Carácter: puntual, de oficio, de trato directo.
+   Mundo: la libreta de citas del mostrador. Papel cálido, renglones finos, horas en columna, tinta oscura, sello verde de "confirmó".
+   Momentos: la agenda del día en el hero y la tarjeta de precio.
+   Firma: el renglón de agenda (hora a la izquierda, línea fina, contenido) repetido en pasos, precios y preguntas. */
+:root{--bg:#f7f4ee;--card:#fff;--alt:#efeae0;--ink:#1c2421;--ink2:#4d5a55;--ink3:#4d5a55;--line:rgba(28,36,33,.1);--ac:#1f6f5c;--ac2:#185a4a;--acs:#e3eee8;--r:16px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:500}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.band{padding:96px 0}
+.band.alt{background:var(--alt)}
+.head{max-width:40rem;margin-bottom:48px}
+.head p{margin-top:16px}
+.lead{font-size:19px;color:var(--ink2);max-width:36rem}
+.t2{color:var(--ink2)}
+.t3{color:var(--ink3);font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.grid3{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.card.ac{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.card h3+p{margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:500;transition:background .16s var(--ease)}
+.btn:hover{background:var(--ac2)}
+.btn2{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;transition:border-color .16s var(--ease)}
+.btn2:hover{border-color:rgba(31,27,22,.3)}
+.btn:focus-visible,.btn2:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border-radius:8px;background:var(--acs);color:var(--ac2)}
+.check{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.check li{display:grid;grid-template-columns:20px 1fr;gap:12px;color:var(--ink2)}
+.check li::before{content:"";width:12px;height:7px;border-left:1.5px solid var(--ac);border-bottom:1.5px solid var(--ac);transform:rotate(-45deg);margin:7px 0 0 4px}
+/* Firma: renglón de agenda */
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row>.h{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:15px;padding-top:2px}
+.row p{color:var(--ink2);margin-top:4px}
+.row .p{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:500}
+.row.precio{grid-template-columns:1fr auto}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:24px}
+.price+.price{margin-top:8px}.price+.price b{font-size:26px}.tag+h3{margin-top:16px}.grid2+.t3,.grid2+.card,.rows+.grid2{margin-top:24px}.rows+.grid2{margin-top:48px}
+.price b{font-size:44px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink3);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 20px;color:var(--ink2);max-width:42rem}
+/* Barra y hero */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+h1,h2,h3,.logo{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em}.logo{font-weight:700;text-decoration:none;font-size:19px}.logo b{color:var(--ac)}.logo svg{display:block;height:34px;width:auto}
+.logo span{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.nav{display:flex;gap:24px;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink2)}
+.nav a:hover{color:var(--ink)}
+.top .btn{height:40px;padding:0 16px}
+.hero{padding:64px 0 96px}
+.hero .wrap{display:grid;gap:48px;grid-template-columns:1.05fr .95fr;align-items:center}
+.hero .lead{margin-top:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;color:var(--ink3);font-size:14px}
+.agenda{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 48px -32px rgba(31,27,22,.35)}
+.agenda header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.agenda header b{font-weight:500}
+.cita{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cita:last-of-type{border-bottom:0}
+.cita .h{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:15px}
+.cita small{display:block;color:var(--ink3);font-size:13px}
+.cita.libre{color:var(--ink3)}
+.est{font-size:13px;color:var(--ink3);white-space:nowrap}
+.est.ok{color:var(--ac2);background:var(--acs);padding:3px 8px;border-radius:6px}
+.wa{margin-top:16px;background:#f1efe9;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink2)}
+.wa b{display:block;font-weight:500;color:var(--ink);font-size:13px;margin-bottom:4px}
+.movil{display:none}
+footer{padding:48px 0 120px;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}footer a{color:inherit}
+.legal .wrap{max-width:44rem}.legal h1{font-size:clamp(32px,5vw,44px)}.legal h1+p{margin-top:12px}
+.legal h2{font-size:22px;margin:40px 0 12px}.legal p,.legal li{color:var(--ink2)}.legal p+p{margin-top:12px}
+.legal ul{padding-left:20px;display:grid;gap:8px}.legal ul+p{margin-top:12px}.legal b{color:var(--ink);font-weight:500}.legal .btn2{margin-top:32px}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .nav{display:none}
+  .band{padding:72px 0}
+  .card{padding:24px}
+  .row{grid-template-columns:72px 1fr;gap:16px}
+  .movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
+  .movil .btn{flex:1}
+  .top .btn{display:none}
+  .movil{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
+  .movil.ver{opacity:1;pointer-events:auto;transform:none}
+}
+/* Maquetas de "Qué es Turni" */
+.mk-fig{margin:0}
+.mk-fig figcaption{margin-top:20px;max-width:34rem}
+.mk-fig figcaption p{margin-top:6px}
+.mk-trio{margin-top:64px;align-items:start}
+.mk-nota{margin-top:32px}
+.mk-win{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -32px rgba(31,27,22,.35)}
+.mk-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-bottom:1px solid var(--line);background:#faf8f4}
+.mk-bar i{width:9px;height:9px;border-radius:50%;background:rgba(31,27,22,.14)}
+.mk-bar span{margin-left:10px;font-size:12px;color:var(--ink3)}
+.mk-dash{padding:24px}
+.mk-dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:20px}
+.mk-dhead>div:first-child b{display:block;font-weight:500;font-size:20px}
+.mk-kpis{display:flex;gap:8px}
+.mk-kpis div{border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:96px}
+.mk-kpis b{display:block;font-size:22px;font-weight:500;line-height:1.2}
+.mk-kpis span{font-size:12px;color:var(--ink3)}
+.mk-cal{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:8px}
+.mk-hrs{display:grid;grid-template-rows:repeat(4,64px);padding-top:32px}
+.mk-hrs span{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;grid-row:auto}
+.mk-col{position:relative;height:288px;border-left:1px solid var(--line);padding-left:8px}
+.mk-col>b{display:block;height:32px;font-weight:500;font-size:14px}
+.ev{position:absolute;left:8px;right:0;top:calc(32px + var(--y)*64px);height:calc(var(--h)*64px - 6px);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;overflow:hidden}
+.ev small{display:block;font-size:12px}
+.ev.ok{background:var(--acs);color:var(--ac2)}
+.ev.pen{background:#f1ebdf;color:#6b5a3e}
+.ev.free{border:1px dashed rgba(31,27,22,.18);color:var(--ink3)}
+.mk-site{padding:16px;display:grid;gap:8px}
+.mk-img{height:96px;border-radius:10px;background:linear-gradient(180deg,#e9e2d4,#ddd3c1)}
+.mk-site>b{font-weight:500;font-size:17px;margin-top:4px}
+.mk-stars{font-size:13px;color:#b8892d}
+.mk-stars em{font-style:normal;color:var(--ink3);font-size:12px}
+.mk-lines{display:grid;gap:6px}
+.mk-lines i{display:block;height:7px;border-radius:4px;background:rgba(31,27,22,.08)}
+.mk-cta{display:block;text-align:center;background:var(--ac);color:#fff;border-radius:8px;padding:9px;font-size:13px;font-weight:500;margin-top:4px}
+.mk-phone{width:min(100%,260px);margin:0 auto;border:8px solid #2a2622;border-radius:32px;background:var(--card);box-shadow:0 24px 48px -32px rgba(31,27,22,.45)}
+.mk-scr{padding:20px 16px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.mk-scr>b{font-weight:500;font-size:16px}
+.mk-chips,.mk-times{display:flex;flex-wrap:wrap;gap:6px}
+.mk-chips span,.mk-times span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-variant-numeric:tabular-nums}
+.mk-chips .on,.mk-times .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.mk-times .off{color:rgba(31,27,22,.5);text-decoration:line-through}
+.mk-chat .mk-scr{background:#efe9df;border-radius:24px}
+.mk-msg{background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:88%}
+.mk-msg small{display:block;text-align:right;font-size:11px;color:var(--ink3)}
+.mk-msg.yo{align-self:flex-end;background:#d9f0dc}
+.mk-scroll{overflow-x:auto}
+.mk-img-real{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.mk-panel figcaption{margin:0 0 24px}
+.mk-cli{margin-top:72px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+.mk-cli-txt p{margin-top:6px}
+.ip-row{display:flex;justify-content:space-between;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 48px;margin:0 -24px -36px}
+.ip-row figure{margin:0;flex:0 0 190px;scroll-snap-align:start}
+.ip{position:relative;padding:7px;border-radius:36px;background:#1d1d1f;box-shadow:inset 0 0 0 1.5px #48484a,0 0 0 1px #0d0d0e,0 28px 44px -28px rgba(31,27,22,.55)}
+.ip img{display:block;width:100%;height:auto;border-radius:29px}
+.ip::before{content:"";position:absolute;top:12px;left:50%;width:56px;height:17px;margin-left:-28px;border-radius:10px;background:#000}
+.ip::after{content:"";position:absolute;bottom:11px;left:50%;width:62px;height:4px;margin-left:-31px;border-radius:3px;background:rgba(0,0,0,.8)}
+.ip-row figcaption{margin-top:12px;font-size:14px;color:var(--ink2);text-align:center}
+@media(max-width:1000px){.mk-cli{grid-template-columns:1fr;gap:24px}.ip-row{justify-content:flex-start}}
+@media(max-width:700px){.mk-img-real{width:820px;max-width:none}.ip-row{gap:16px;margin-right:-20px;padding-right:20px}.ip-row figure{flex-basis:170px}}
+@media(max-width:600px){.mk-dash{padding:16px}.mk-cal{grid-template-columns:40px repeat(2,minmax(0,1fr))}.mk-c3{display:none}.mk-kpis div{min-width:0;padding:6px 10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
+    <div class="nav"><a href="turni.html">Turni</a><a href="index.html#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="index.html#como">Cómo trabajamos</a><a href="index.html#preguntas">Preguntas</a></div>
+    <a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
+  </div>
+</nav>
+
+<main class="band legal" id="aviso">
+  <div class="wrap">
+    <h1>Aviso de privacidad</h1>
+    <p class="t3">Última actualización: [PENDIENTE: fecha de publicación]</p>
+
+    <h2>Quién es el responsable de tus datos</h2>
+    <p>[PENDIENTE: nombre completo], que ofrece sus servicios con el nombre comercial Nuvantia, en Guadalupe, Nuevo León. Para cualquier tema de este aviso escríbenos a [PENDIENTE: correo del negocio] o al [PENDIENTE: teléfono del negocio].</p>
+
+    <h2>Qué datos usamos</h2>
+    <ul>
+      <li><b>Si tu negocio aparece en Google Maps:</b> nombre del negocio, giro, dirección, teléfono publicado, calificación y número de reseñas. Son datos que el negocio publica en Google.</li>
+      <li><b>Si nos escribes:</b> tu nombre, tu teléfono, el nombre de tu negocio y lo que nos cuentes en la conversación.</li>
+      <li><b>Si contratas:</b> además, los datos para tu factura (nombre o razón social, RFC, régimen fiscal, código postal y correo) y el comprobante de tus pagos. No guardamos datos de tarjetas.</li>
+    </ul>
+    <p>No pedimos datos sensibles, como salud, religión u origen.</p>
+
+    <h2>Para qué los usamos</h2>
+    <p>Para lo necesario del servicio: contactarte, prepararte la maqueta de tu página, mandarte una cotización, hacer y mantener tu página o tu agenda Turni, cobrar, facturar y cumplir con nuestras obligaciones fiscales.</p>
+    <p>[PENDIENTE: confirmar si se mandarán promociones] Además, si no te opones, para avisarte de novedades y promociones de nuestros servicios. Puedes negarte en cualquier momento respondiendo BAJA a cualquier mensaje o escribiéndonos al correo de arriba. Negarte no afecta el servicio que contrataste.</p>
+
+    <h2>Los datos de los clientes de tu negocio en Turni</h2>
+    <p>Si usas Turni, tu negocio es el responsable de los datos de sus clientes (nombre, teléfono y citas) y nosotros solo los usamos por encargo tuyo para agendar y mandar recordatorios. No los usamos para nada más ni los compartimos. Turni solo pide nombre, correo, teléfono y el servicio que se agenda: no guarda diagnósticos, notas ni historial clínico. Tu negocio debe tener su propio aviso de privacidad para sus clientes; si no lo tienes, te damos una plantilla.</p>
+
+    <h2>Con quién los compartimos</h2>
+    <p>No vendemos ni rentamos tus datos. Para dar el servicio usamos proveedores que los tratan por nuestra cuenta y con las mismas reglas: el hospedaje de las páginas, WhatsApp (Meta) para los mensajes, Google para tu perfil de Maps y Mercado Pago para los cobros con tarjeta. Solo entregamos datos a una autoridad cuando la ley lo exige, por ejemplo al SAT para facturar.</p>
+
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir ver tus datos, corregirlos, que los borremos o que dejemos de usarlos para algo (derechos ARCO), y también retirar tu consentimiento. Escríbenos a [PENDIENTE: correo del negocio] con tu nombre, qué quieres hacer y con qué datos, y una identificación para confirmar que eres tú. Te respondemos por el mismo medio en los plazos que marca la ley.</p>
+    <p>Si crees que no atendimos tu solicitud, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, la autoridad de protección de datos.</p>
+
+    <h2>Cookies</h2>
+    <p>Esta página no usa cookies ni herramientas de rastreo o publicidad. La tipografía se carga desde Google Fonts, que recibe la dirección IP de tu navegador para entregarla.</p>
+
+    <h2>Cambios a este aviso</h2>
+    <p>Si cambiamos este aviso, publicamos la versión nueva en esta misma página con su fecha.</p>
+    <p><a class="btn2" href="index.html">Volver al inicio</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Nuvantia · Páginas web y citas para negocios de Monterrey, San Pedro, San Nicolás, Guadalupe, Apodaca y Santa Catarina. Precios en pesos mexicanos, IVA incluido.</p>
+    <p>[PENDIENTE: nombre completo] · Guadalupe, Nuevo León · [PENDIENTE: correo del negocio] · [PENDIENTE: teléfono del negocio]</p>
+    <p><a href="aviso-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="estilos.html">Estilos de página</a></p>
+  </div>
+</footer>
+<div class="movil"><a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos por WhatsApp</a></div>
+<script>(function(){var h=document.querySelector('.hero'),m=document.querySelector('.movil');if(!m)return;if(!h||!('IntersectionObserver' in window)){m.classList.add('ver');return}new IntersectionObserver(function(e){m.classList.toggle('ver',!e[0].isIntersecting)}).observe(h)})();</script>
+</body>
+</html>
