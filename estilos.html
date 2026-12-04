@@ -26,11 +26,11 @@ a{color:inherit}
 .c-logo span{font-weight:400;color:var(--ink3)}
 .c-nav{display:flex;gap:24px;font-size:15px}
 .c-nav a{text-decoration:none;color:var(--ink2)}
-.c-nav a:hover,.c-nav a[aria-current]{color:var(--ink)}
+.c-nav a:hover,.c-nav a[aria-current]{color:var(--ink)}.menu-b{display:none}
 .c-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:500;transition:background .16s var(--ease);white-space:nowrap}
 .c-btn:hover{background:var(--ac2)}
 .c-top .c-btn{height:40px;padding:0 16px}
-.c-intro{padding:56px 0 32px}
+.c-intro{padding-top:56px;padding-bottom:32px}
 .c-intro h1{font-size:clamp(34px,5vw,56px);line-height:1.04;font-weight:500;letter-spacing:-.025em;margin:0;max-width:16em;text-wrap:balance}
 .c-lead{font-size:19px;color:var(--ink2);max-width:38rem;margin:16px 0 0}
 .c-show{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:72px}
@@ -61,12 +61,15 @@ a{color:inherit}
 footer.c-pie{padding:40px 0 64px;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
 footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
-::view-transition-old(vista),::view-transition-new(vista){animation:none;mix-blend-mode:normal}
+::view-transition-group(vista){animation-duration:.6s}
 #vp.c-fade{animation:cfade .45s var(--ease)}
 @keyframes cfade{from{opacity:.25;filter:blur(6px)}to{opacity:1;filter:none}}
 @media(max-width:900px){
-  .c-nav{display:none}
-  .c-intro{padding:36px 0 20px}
+  .c-nav{display:none}.c-top .c-btn{display:none}
+  .menu-b{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;cursor:pointer;color:var(--ink)}
+  .menu-t:checked~.c-nav{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:#f7f4ee;border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .menu-t:checked~.c-nav a{padding:12px 0;font-size:17px;color:var(--ink)}
+  .c-intro{padding-top:36px;padding-bottom:20px}
   .c-show{grid-template-columns:1fr;gap:16px}
   .c-pick{position:static;gap:12px}
   .c-seg{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -83,6 +86,7 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
   #vp{height:72vh;height:72svh}
   .c-bar .c-tag{display:none}
 }
+#sitio .nav .logo{view-transition-name:m-logo}#sitio .nav nav{view-transition-name:m-nav}#sitio .nav .btn{view-transition-name:m-btn1}#sitio .hero h1{view-transition-name:m-h1}#sitio .hero .sub{view-transition-name:m-sub}#sitio .hero .btn{view-transition-name:m-btn2}#sitio .hero .rate{view-transition-name:m-rate}#pic{view-transition-name:m-pic}#sitio .serv h2{view-transition-name:m-serv}::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:fill}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== página de muestra: tokens base ===== */
@@ -244,7 +248,8 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 <nav class="c-top" aria-label="Principal">
   <div class="c-wrap">
     <a class="c-logo" href="index.html" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
-    <div class="c-nav"><a href="turni.html">Turni</a><a href="index.html#paquetes">Paquetes</a><a href="estilos.html" aria-current="page">Estilos</a><a href="index.html#como">Cómo trabajamos</a><a href="index.html#preguntas">Preguntas</a></div>
+    <input type="checkbox" id="menu" class="menu-t" hidden><label for="menu" class="menu-b" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+    <div class="c-nav" onclick="document.getElementById('menu').checked=false"><a href="turni.html">Turni</a><a href="index.html#paquetes">Paquetes</a><a href="estilos.html" aria-current="page">Estilos</a><a href="index.html#como">Cómo trabajamos</a><a href="index.html#preguntas">Preguntas</a></div>
     <a class="c-btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
   </div>
 </nav>
@@ -363,14 +368,7 @@ function cambiar(btn){
   const go=()=>{e=ne;g=ng;render()};
   if(quieto.matches){go();return}
   if(!document.startViewTransition){go();vp.classList.remove('c-fade');void vp.offsetWidth;vp.classList.add('c-fade');return}
-  const r=vp.getBoundingClientRect(),b=btn.getBoundingClientRect();
-  const x=Math.min(Math.max(b.left+b.width/2-r.left,0),r.width),y=Math.min(Math.max(b.top+b.height/2-r.top,0),r.height);
-  const rad=Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y));
-  const t=document.startViewTransition(go);
-  t.ready.then(()=>{
-    document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(vista)'});
-    document.documentElement.animate({transform:['scale(1)','scale(.97)'],opacity:[1,.6]},{duration:750,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-old(vista)'});
-  }).catch(()=>{});
+  document.startViewTransition(go);
 }
 document.querySelector('.c-pick').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)cambiar(b)});
 vp.addEventListener('click',ev=>{if(ev.target.closest('a'))ev.preventDefault()});
