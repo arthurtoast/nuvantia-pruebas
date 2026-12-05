@@ -9,7 +9,7 @@
 <meta name="description" content="La misma página de negocio en 8 estilos de diseño. Cambia el giro y elige el tuyo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Archivo:wght@400;800&family=Anton&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@400;700&family=Manrope:wght@400;800&family=Cormorant+Garamond:wght@500;700&family=Lora:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Nunito+Sans:wght@400;700&family=Shrikhand&family=DM+Sans:wght@400;700&family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Archivo:wght@400;800&family=Anton&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Grotesk:wght@400;700&family=Manrope:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Nunito+Sans:wght@400;700&family=Shrikhand&family=DM+Sans:wght@400;700&family=Unbounded:wght@500;600&family=Inter:wght@400;600&display=swap">
 <style>
 /* Mostrario de estilos con el look de Nuvantia (papel cálido, tinta, sello verde, renglón de agenda).
    La muestra vive en una ventana (#vp) que es contenedor: sus estilos van bajo #sitio y responden al ancho de la ventana.
@@ -142,10 +142,10 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 #sitio[data-e=editorial] .pic{grid-area:1/1;aspect-ratio:auto;min-height:560px;border:0}
 #sitio[data-e=editorial] .pic svg{grid-area:1/1;width:46%;justify-self:end;margin-right:4%}
 #sitio[data-e=editorial] .htxt{grid-area:1/1;align-self:end;padding:0 max(var(--pad),16px) clamp(24px,4cqi,48px);position:relative}
-#sitio[data-e=editorial] .htxt{max-width:min(100%,56%)}
+#sitio[data-e=editorial] .htxt{max-width:min(100%,56%);z-index:1}
 #sitio[data-e=editorial] .htxt h1{font-size:clamp(48px,7cqi,104px);line-height:.9}
-#sitio[data-e=editorial] .htxt h1::after{content:"";display:block;width:min(260px,40%);height:14px;background:#d7f75b;transform:rotate(-2deg);margin-top:10px}
-#sitio[data-e=editorial] .sub{background:var(--bg);display:inline-block;padding:10px 14px;font-style:italic;color:var(--ink)}
+#sitio[data-e=editorial] .htxt h1::after{content:"";display:block;width:min(260px,40%);height:8px;background:#d7f75b;margin-top:16px}
+#sitio[data-e=editorial] .sub{background:var(--bg);display:inline-block;padding:12px 16px;color:var(--ink)}
 #sitio[data-e=editorial] .rate{background:var(--bg);padding:6px 10px;color:var(--ink)}
 #sitio[data-e=editorial] .lista .p{font-family:var(--ft);font-weight:600}
 #sitio[data-e=editorial] .datos{border-width:0;background:#d7f75b}
@@ -163,7 +163,7 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 #sitio[data-e=brutal] .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
 
 /* ===== 4 Bento ===== */
-#sitio[data-e=bento]{--bg:#f1f1f3;--ink:#111114;--mut:#5c5c66;--p1:#ff5a1f;--on:#fff;--p2:#111114;--on2:#fff;--surf:#fff;--line:transparent;--rule:#e4e4e8;--picbg:#ffe2d3;--fd:Manrope,sans-serif;--ft:Manrope,sans-serif;--rad:24px;--hw:800;--ls:-.035em}
+#sitio[data-e=bento]{--bg:#f1f1f3;--ink:#111114;--mut:#5c5c66;--p1:#ff5a1f;--on:#fff;--p2:#111114;--on2:#fff;--surf:#fff;--line:transparent;--rule:#e4e4e8;--picbg:#ffe2d3;--fd:Manrope,sans-serif;--ft:Manrope,sans-serif;--rad:16px;--hw:600;--ls:-.02em}
 #sitio[data-e=bento] main{max-width:var(--max);margin:0 auto;padding:0 max(var(--pad),16px) 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 #sitio[data-e=bento] main section{padding:0}
 #sitio[data-e=bento] .hero,#sitio[data-e=bento] .hero .w,#sitio[data-e=bento] .info,#sitio[data-e=bento] .info .w{display:contents}
@@ -172,7 +172,7 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 #sitio[data-e=bento] .pic{grid-column:span 2;aspect-ratio:auto;min-height:320px}
 #sitio[data-e=bento] .serv{grid-column:span 3}
 #sitio[data-e=bento] .serv .w,#sitio[data-e=bento] .cierre .w{padding:0}
-#sitio[data-e=bento] .sobre{grid-column:span 1;background:var(--p1);color:#fff}
+#sitio[data-e=bento] .sobre{grid-column:span 1;background:var(--p2);color:var(--on2)}
 #sitio[data-e=bento] .sobre h2{font-size:24px}
 #sitio[data-e=bento] .sobre p{font-size:16px}
 #sitio[data-e=bento] .datos{grid-column:span 2}
@@ -180,12 +180,9 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 #sitio[data-e=bento] .lista{gap:0 28px}
 
 /* ===== 5 Clásico ===== */
-#sitio[data-e=clasico]{--bg:#13261f;--ink:#f3ead7;--mut:#c9bfa8;--p1:#c9a45c;--on:#13261f;--p2:#c9a45c;--on2:#13261f;--surf:#1a3129;--line:#c9a45c;--rule:#c9a45c55;--picbg:#0d1b16;--fd:"Cormorant Garamond",Georgia,serif;--ft:Lora,Georgia,serif;--rad:2px;--hw:700;--ls:0}
-#sitio[data-e=clasico] .hero .w{grid-template-columns:1fr;text-align:center;justify-items:center}
-#sitio[data-e=clasico] .htxt h1{font-size:clamp(44px,6.4cqi,88px);max-width:12em}
-#sitio[data-e=clasico] .sub{margin-inline:auto}
-#sitio[data-e=clasico] .acts{justify-content:center}
-#sitio[data-e=clasico] .pic{width:min(560px,100%);border-radius:280px 280px 2px 2px;aspect-ratio:5/4}
+#sitio[data-e=clasico]{--bg:#13261f;--ink:#f3ead7;--mut:#c9bfa8;--p1:#c9a45c;--on:#13261f;--p2:#c9a45c;--on2:#13261f;--surf:#1a3129;--line:#c9a45c;--rule:#c9a45c55;--picbg:#0d1b16;--fd:"Cormorant Garamond",Georgia,serif;--ft:Lora,Georgia,serif;--rad:2px;--hw:600;--ls:0}
+#sitio[data-e=clasico] .htxt h1{font-size:clamp(44px,5.6cqi,76px);max-width:12em}
+#sitio[data-e=clasico] .pic{border-radius:280px 280px 2px 2px;aspect-ratio:4/5}
 #sitio[data-e=clasico] h2{text-align:center;display:flex;align-items:center;gap:18px}
 #sitio[data-e=clasico] h2::before,#sitio[data-e=clasico] h2::after{content:"";flex:1;height:1px;background:var(--line)}
 #sitio[data-e=clasico] .cierre h2::before,#sitio[data-e=clasico] .cierre h2::after{display:none}
@@ -193,7 +190,7 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 #sitio[data-e=clasico] .lista .n{display:flex;flex:1;gap:10px;align-items:baseline}
 #sitio[data-e=clasico] .lista .n::after{content:"";flex:1;border-bottom:1px dotted var(--rule);order:2}
 #sitio[data-e=clasico] .lista .p{color:var(--p1)}
-#sitio[data-e=clasico] .btn{text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+#sitio[data-e=clasico] .btn{font-size:15px}
 
 /* ===== 6 Orgánico ===== */
 #sitio[data-e=organico]{--bg:#efe6da;--ink:#2f2a24;--mut:#6b6157;--p1:#b5654a;--on:#fff;--p2:#7d8f6a;--on2:#fff;--surf:#f7f1e8;--line:transparent;--rule:#2f2a2422;--picbg:#d9c7ae;--fd:Fraunces,Georgia,serif;--ft:"Nunito Sans",sans-serif;--rad:999px;--hw:400;--ls:-.01em}
@@ -214,12 +211,11 @@ footer.c-pie p{margin:0}footer.c-pie p+p{margin-top:8px}
 #sitio[data-e=retro] .lista .p{color:var(--p1)}
 
 /* ===== 8 Nocturno ===== */
-#sitio[data-e=nocturno]{--bg:#0b0b10;--ink:#ededf2;--mut:#a1a1b0;--p1:#8b6cff;--on:#fff;--p2:#1a1630;--on2:#ededf2;--surf:#14141c;--line:#2a2a38;--rule:#2a2a38;--picbg:radial-gradient(circle at 60% 40%,#3b2a8f 0,#15122b 55%,#0b0b10 100%);--fd:Unbounded,sans-serif;--ft:Inter,sans-serif;--rad:14px;--hw:700;--ls:-.03em}
+#sitio[data-e=nocturno]{--bg:#0b0b10;--ink:#ededf2;--mut:#a1a1b0;--p1:#8b6cff;--on:#fff;--p2:#1a1630;--on2:#ededf2;--surf:#14141c;--line:#2a2a38;--rule:#2a2a38;--picbg:#15122b;--fd:Unbounded,sans-serif;--ft:Inter,sans-serif;--rad:12px;--hw:600;--ls:-.02em}
 #sitio[data-e=nocturno] .htxt h1{font-size:clamp(34px,4.8cqi,62px)}
-#sitio[data-e=nocturno] .btn{box-shadow:0 0 0 4px #8b6cff33}
 #sitio[data-e=nocturno] .lista li{border-bottom:1px solid var(--rule)}
 #sitio[data-e=nocturno] .lista .p{color:#c7b8ff}
-#sitio[data-e=nocturno] .cierre{border-top:1px solid #3b2a8f}
+#sitio[data-e=nocturno] .cierre{border-top:1px solid var(--line)}
 #sitio[data-e=nocturno] .cierre .btn{background:var(--p1);color:#fff;border-color:var(--p1)}
 
 @container vp (max-width:860px){
@@ -307,7 +303,7 @@ const ESTILOS=[
  {id:'clasico',n:'Clásico',d:'Verde profundo, dorado y letra con remates. De oficio.',para:'barberías tradicionales, restaurantes, joyerías',f:'Cormorant + Lora',c:['#13261f','#f3ead7','#c9a45c']},
  {id:'organico',n:'Orgánico',d:'Tonos tierra, formas suaves y mucho aire.',para:'dentistas familiares, spas, veterinarias',f:'Fraunces + Nunito Sans',c:['#efe6da','#2f2a24','#b5654a','#7d8f6a']},
  {id:'retro',n:'Retro',d:'Años 70: franjas de atardecer y letra redonda.',para:'cafés, taquerías, barberías de barrio',f:'Shrikhand + DM Sans',c:['#f6e3c2','#3d2414','#e8692c','#f2b33d']},
- {id:'nocturno',n:'Nocturno',d:'Fondo oscuro con un brillo violeta. De noche.',para:'bares, gimnasios, estudios de tatuaje',f:'Unbounded + Inter',c:['#0b0b10','#ededf2','#8b6cff']}
+ {id:'nocturno',n:'Nocturno',d:'Fondo oscuro con un acento violeta. De noche.',para:'bares, gimnasios, estudios de tatuaje',f:'Unbounded + Inter',c:['#0b0b10','#ededf2','#8b6cff']}
 ];
 const GIROS={
  barberia:{g:'Barbería',nombre:'Barbería Don Chuy',titular:'Tu corte, a tu hora.',sub:'Tres sillas en la Contry, citas cada 40 minutos y café mientras esperas.',cta:'Agendar cita',rate:'<b>4.8</b> ★ · 320 reseñas en Google',servTit:'Servicios y precios',
