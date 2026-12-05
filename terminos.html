@@ -27,7 +27,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:19px;line-height:1.3;font-weight:500}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}@media(min-width:1000px){.wrap{padding:0 40px}}
 .band{padding:96px 0}
 .band.alt{background:var(--alt)}
 .head{max-width:40rem;margin-bottom:48px}
@@ -68,14 +68,29 @@ summary::after{content:"+";color:var(--ink3);font-weight:400}
 details[open] summary::after{content:"−"}
 details p{padding:0 0 20px;color:var(--ink2);max-width:42rem}
 /* Barra y hero */
-.top{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+/*BARRA*//* Barra de arriba: la misma en todas las páginas (comun/barra.*, la pone armar.py). Su ancho = .wrap de las secciones. */
+.tp{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(28,36,33,.1);font-family:Inter,system-ui,sans-serif}
+.tp-w{max-width:1320px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;gap:16px}
+.tp-logo{justify-self:start;text-decoration:none}.tp-logo svg{display:block;height:34px;width:auto}
+.tp-nav{display:flex;gap:24px;font-size:15px;justify-self:center}
+.tp-nav a{text-decoration:none;color:#4d5a55}
+.tp-nav a:hover,.tp-nav a[aria-current]{color:#1c2421}
+.tp-btn{justify-self:end;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:10px;background:#1f6f5c;color:#fff;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;transition:background .16s cubic-bezier(.22,1,.36,1)}
+.tp-btn:hover{background:#185a4a}
+.tp-menu{display:none}
+@media(min-width:1000px){.tp-w{padding:0 40px}}
+@media(max-width:900px){
+  .tp-w{grid-template-columns:1fr auto}
+  .tp-nav,.tp-btn{display:none}
+  .tp-menu{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;color:#1c2421;justify-self:end}
+  .tp-t:checked~.tp-nav{display:flex;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:#f7f4ee;border-bottom:1px solid rgba(28,36,33,.1);padding:8px 20px 16px}
+  .tp-t:checked~.tp-nav a{padding:12px 0;font-size:17px;color:#1c2421}
+}/*/BARRA*/
 h1,h2,h3,.logo{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em}.logo{font-weight:700;text-decoration:none;font-size:19px}.logo b{color:var(--ac)}.logo svg{display:block;height:34px;width:auto}
 .logo span{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .nav{display:flex;gap:24px;font-size:15px}
 .nav a{text-decoration:none;color:var(--ink2)}
 .nav a:hover{color:var(--ink)}.menu-b{display:none}
-.top .btn{height:var(--h-ctl-sm);padding:0 16px}
 .hero{padding:64px 0 96px}
 .hero .wrap{display:grid;gap:48px;grid-template-columns:1.05fr .95fr;align-items:center}
 .hero .lead{margin-top:24px}
@@ -195,17 +210,32 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 .hl-agenda [data-hl]{--hairline-plate:var(--bg);--hairline-hi:var(--ac);--hairline-edge:#4d5a55;--hairline-mid:#8a948f;--hairline-lo:#c9cfc9;--hairline-stroke:1.1}
 @media (max-width:760px){.hl-que{grid-template-columns:1fr}.hl-agenda{max-width:340px}}
 .extras{margin-top:20px;border-top:1px solid var(--line);padding-top:4px}.extras summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:600;color:var(--ink)}.extras summary::-webkit-details-marker{display:none}.extras summary::after{content:'+';font-size:20px;color:var(--ac);transition:transform .2s}.extras[open] summary::after{transform:rotate(45deg)}.extras .rows{margin:8px 0}.extras .row{padding:10px 0}.extras h3{font-size:15px;font-weight:600}.extras .row .p{font-size:15px}.extras .t3{margin:4px 0 0;font-size:14px}
+/* Paquetes a lo ancho: tarjetas de igual altura con el botón al pie, precios lado a lado, lo común en una franja debajo */
+.paq .card{display:flex;flex-direction:column}
+.paq .check{margin-bottom:32px}
+.paq .cot{margin-top:auto;align-self:stretch;justify-content:center}
+.precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px}
+.precios .price{margin:0;flex-direction:column;align-items:flex-start;gap:4px}
+.precios .price b,.precios .price+.price b{font-size:40px}
+.ahorro{margin:12px 0 0;color:var(--ink)}
+.paq-abajo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+.paq-abajo h3{font-size:16px;margin:0 0 4px}
+.paq-abajo .t2{margin:0}
+.extras.abierto{margin-top:40px;padding-top:32px}
+.extras.abierto>h3{font-size:16px;margin:0}
+.extras.abierto .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px;margin:16px 0 8px}
+.ver-estilos{margin:24px 0 0}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Principal">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
-    <input type="checkbox" id="menu" class="menu-t" hidden><label for="menu" class="menu-b" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
-    <div class="nav" onclick="document.getElementById('menu').checked=false"><a href="index.html#que-es">Turni</a><a href="index.html#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="index.html#como">Cómo trabajamos</a><a href="index.html#preguntas">Preguntas</a></div>
-    <a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
+<!--BARRA--><nav class="tp" aria-label="Principal">
+  <div class="tp-w">
+    <a class="tp-logo" href="index.html" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
+    <input type="checkbox" id="menu" class="tp-t" hidden><label for="menu" class="tp-menu" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+    <div class="tp-nav" onclick="document.getElementById('menu').checked=false"><a href="{R}#que-es">Turni</a><a href="{R}#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="{R}#como">Cómo trabajamos</a><a href="{R}#preguntas">Preguntas</a></div>
+    <a class="tp-btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
   </div>
-</nav>
+</nav><!--/BARRA-->
 
 <main class="band legal" id="terminos">
   <div class="wrap">
