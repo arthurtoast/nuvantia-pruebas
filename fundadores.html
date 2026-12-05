@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Nuvantia Software</title>
 <link rel="icon" type="image/svg+xml" href="brand/nuvantia-simbolo.svg">
-<meta name="description" content="Páginas web y agenda de citas con recordatorios por WhatsApp para negocios de Monterrey.">
+<meta name="description" content="Páginas web y agenda de citas con recordatorios por WhatsApp para negocios en Monterrey y todo México.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
@@ -31,6 +31,10 @@ h3{font-size:19px;line-height:1.3;font-weight:500}
 .band{padding:96px 0}
 .band.alt{background:var(--alt)}
 .head{max-width:40rem;margin-bottom:48px}
+/* Dos secciones seguidas con el mismo fondo no suman dos paddings: 96 + 32 = 128 (biblia §1: secciones de 80 a 128) */
+.band:not(.alt)+.band:not(.alt),.band.alt+.band.alt{padding-top:32px}
+/* Encabezado partido: título corto a la izquierda, texto a la derecha; usa el ancho en vez de dejar hueco */
+@media (min-width:1000px){.head.split{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36rem);gap:16px 64px;align-items:start}.head.split p{margin-top:0}}
 .head p{margin-top:16px}
 .lead{font-size:19px;color:var(--ink2);max-width:36rem}
 .t2{color:var(--ink2)}
@@ -203,11 +207,12 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 /* Reducir movimiento: nada pasa de lo mínimo si el sistema lo pide (biblia §11) */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 /* Turni en la principal + figuras hairline (hairline/turni-figuras.js) */
-.hl-que{display:grid;grid-template-columns:1fr minmax(280px,400px);gap:32px;align-items:center;margin-bottom:32px}
+.hl-que{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,560px);gap:32px 64px;align-items:center;margin-bottom:24px}
 .hl-que .head{margin-bottom:0}
 .hl-fig{margin:0;display:flex;flex-direction:column;gap:4px;width:100%}
 .hl-fig figcaption{font-size:13px;color:var(--ink2);text-align:center;min-height:18px;font-variant-numeric:tabular-nums}
-.hl-agenda [data-hl]{--hairline-plate:var(--bg);--hairline-hi:var(--ac);--hairline-edge:#4d5a55;--hairline-mid:#8a948f;--hairline-lo:#c9cfc9;--hairline-stroke:1.1}
+/* La figura trae aire de sobra arriba (para que el día se levante) y abajo: se recorta con márgenes para que no deje hueco */
+.hl-agenda [data-hl]{margin:-18% 0 -10%;--hairline-plate:var(--bg);--hairline-hi:var(--ac);--hairline-edge:#4d5a55;--hairline-mid:#8a948f;--hairline-lo:#c9cfc9;--hairline-stroke:1.1}
 @media (max-width:760px){.hl-que{grid-template-columns:1fr}.hl-agenda{max-width:340px}}
 .extras{margin-top:20px;border-top:1px solid var(--line);padding-top:4px}.extras summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:600;color:var(--ink)}.extras summary::-webkit-details-marker{display:none}.extras summary::after{content:'+';font-size:20px;color:var(--ac);transition:transform .2s}.extras[open] summary::after{transform:rotate(45deg)}.extras .rows{margin:8px 0}.extras .row{padding:10px 0}.extras h3{font-size:15px;font-weight:600}.extras .row .p{font-size:15px}.extras .t3{margin:4px 0 0;font-size:14px}
 /* Paquetes a lo ancho: tarjetas de igual altura con el botón al pie, precios lado a lado, lo común en una franja debajo */
@@ -218,13 +223,17 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 .precios .price{margin:0;flex-direction:column;align-items:flex-start;gap:4px}
 .precios .price b,.precios .price+.price b{font-size:40px}
 .ahorro{margin:12px 0 0;color:var(--ink)}
-.paq-abajo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
-.paq-abajo h3{font-size:16px;margin:0 0 4px}
-.paq-abajo .t2{margin:0}
-.extras.abierto{margin-top:40px;padding-top:32px}
-.extras.abierto>h3{font-size:16px;margin:0}
-.extras.abierto .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px;margin:16px 0 8px}
-.ver-estilos{margin:24px 0 0}
+.extras.ancho{margin-top:40px}
+.extras.ancho .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px;margin:16px 0 8px}
+
+.logo-fila{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:0 0 12px}
+.logo-fila h3{margin:0}.logo-fila>span{display:block;line-height:0}
+.fund{font-size:12px;white-space:nowrap;font-weight:500;line-height:1.3;color:var(--ac2);background:var(--acs);border-radius:6px;padding:4px 8px;text-decoration:none;transition:background .16s var(--ease)}
+.fund:hover{background:#d3e6dc}
+.mas-turni{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:12px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.mas-turni p{margin:0}.mas-turni b{display:block;color:var(--ink);font-weight:600}
+.mas-turni .nota{color:var(--ink3);font-size:13px}
+.mas-turni+.cot{margin-top:24px}
 </style>
 </head>
 <body>
@@ -232,7 +241,7 @@ footer p+p{margin-top:8px}footer a{color:inherit}
   <div class="tp-w">
     <a class="tp-logo" href="index.html" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
     <input type="checkbox" id="menu" class="tp-t" hidden><label for="menu" class="tp-menu" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
-    <div class="tp-nav" onclick="document.getElementById('menu').checked=false"><a href="{R}#que-es">Turni</a><a href="{R}#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="{R}#como">Cómo trabajamos</a><a href="{R}#preguntas">Preguntas</a></div>
+    <div class="tp-nav" onclick="document.getElementById('menu').checked=false"><a href="index.html#que-es">Turni</a><a href="index.html#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="index.html#como">Cómo trabajamos</a><a href="index.html#preguntas">Preguntas</a></div>
     <a class="tp-btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
   </div>
 </nav><!--/BARRA-->
@@ -274,7 +283,7 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 
 <footer>
   <div class="wrap">
-    <p>Nuvantia · Páginas web y citas para negocios de Monterrey, San Pedro, San Nicolás, Guadalupe, Apodaca y Santa Catarina. Precios en pesos mexicanos, IVA incluido.</p>
+    <p>Nuvantia · Hecho en Monterrey · Atendemos negocios en todo México. Precios en pesos mexicanos, IVA incluido.</p>
     <p>[PENDIENTE: nombre completo] · Guadalupe, Nuevo León · [PENDIENTE: correo del negocio] · [PENDIENTE: teléfono del negocio]</p>
     <p><a href="aviso-privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="estilos.html">Estilos de página</a></p>
   </div>
