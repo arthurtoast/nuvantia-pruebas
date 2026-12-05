@@ -170,6 +170,19 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 @media(max-width:1000px){.mk-cli{grid-template-columns:1fr;gap:24px}.ip-row{justify-content:flex-start}}
 @media(max-width:700px){.mk-img-real{width:820px;max-width:none}.ip-row{gap:16px;margin-right:-20px;padding-right:20px}.ip-row figure{flex-basis:170px}}
 @media(max-width:600px){.mk-dash{padding:16px}.mk-cal{grid-template-columns:40px repeat(2,minmax(0,1fr))}.mk-c3{display:none}.mk-kpis div{min-width:0;padding:6px 10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Figuras hairline (hairline/turni-figuras.js) */
+.hl-banda{background:#1c2421;padding:56px 0}
+.hl-banda-in{display:flex;align-items:center;gap:32px 72px;flex-wrap:wrap}
+.hl-fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.hl-fig figcaption{font-size:14px;color:var(--ink2);text-align:center;min-height:20px;font-variant-numeric:tabular-nums}
+.hl-logo{width:min(300px,100%)}
+.hl-logo [data-hl]{--hairline-plate:#1c2421;--hairline-hi:#e9a23b;--hairline-edge:#c9d1ce;--hairline-mid:#7d8a85;--hairline-lo:#3a4541;--hairline-stroke:1.2}
+.hl-logo figcaption{color:#c9d1ce}
+.hl-que{display:grid;grid-template-columns:1fr minmax(240px,340px);gap:32px;align-items:center;margin-bottom:32px}
+.hl-que .head{margin-bottom:0}
+.hl-agenda [data-hl]{--hairline-plate:var(--bg);--hairline-hi:var(--ac);--hairline-edge:#4d5a55;--hairline-mid:#8a948f;--hairline-lo:#c9cfc9;--hairline-stroke:1.1}
+@media (max-width:760px){.hl-que{grid-template-columns:1fr}.hl-agenda{max-width:340px}.hl-logo{width:210px}}
 </style>
 </head>
 <body>
@@ -182,11 +195,11 @@ footer p+p{margin-top:8px}footer a{color:inherit}
   </div>
 </nav>
 
-<section style="background:#1c2421;padding:72px 0"><div class="wrap" style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><span class="turni-logo" style="display:inline-flex;align-items:flex-end;gap:2px;line-height:1" role="img" aria-label="Turni"><span style="font:700 56px/1 Sora,Inter,sans-serif;letter-spacing:-.03em;color:#f7f4ee">turn</span><svg width="26" height="58" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="9" r="9" fill="#e9a23b"/><path d="M6.5 9l3 3 6-6" fill="none" stroke="#1c2421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="22" width="9" height="27" rx="2" fill="#f7f4ee"/></svg></span><span style="color:#c9d1ce;font-size:15px">de Nuvantia</span></div></section>
+<section class="hl-banda"><div class="wrap hl-banda-in"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><span class="turni-logo" style="display:inline-flex;align-items:flex-end;gap:2px;line-height:1" role="img" aria-label="Turni"><span style="font:700 56px/1 Sora,Inter,sans-serif;letter-spacing:-.03em;color:#f7f4ee">turn</span><svg width="26" height="58" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="9" r="9" fill="#e9a23b"/><path d="M6.5 9l3 3 6-6" fill="none" stroke="#1c2421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="22" width="9" height="27" rx="2" fill="#f7f4ee"/></svg></span><span style="color:#c9d1ce;font-size:15px">de Nuvantia</span></div><figure class="hl-fig hl-logo"><div data-hl="turni" data-hairline-theme="dark" aria-label="La i de Turni en 3D: al acercar el cursor, su punto baja y la cita queda confirmada"></div><figcaption data-hl-read="turni">pendiente</figcaption></figure></div></section>
 
 <section class="band" id="que-es">
   <div class="wrap">
-    <div class="head"><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Estas son pantallas reales de Turni, con un negocio de ejemplo.</p></div>
+    <div class="hl-que"><div class="head"><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Estas son pantallas reales de Turni, con un negocio de ejemplo.</p></div><figure class="hl-fig hl-agenda"><div data-hl="agenda" aria-label="Una semana de citas en 3D: el día que señalas se levanta, hora por hora"></div><figcaption data-hl-read="agenda">semana de ejemplo</figcaption></figure></div>
 
     <figure class="mk-fig mk-panel">
       <figcaption><h3>Lo que ves tú</h3><p class="t2">La semana de tu negocio en una pantalla: cada cita con su hora, el cliente y con quién es. Desde la compu o el celular.</p></figcaption>
@@ -236,5 +249,6 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 </footer>
 <div class="movil"><a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos por WhatsApp</a></div>
 <script>(function(){var h=document.querySelector('.hero'),m=document.querySelector('.movil');if(!m)return;if(!h||!('IntersectionObserver' in window)){m.classList.add('ver');return}new IntersectionObserver(function(e){m.classList.toggle('ver',!e[0].isIntersecting)}).observe(h)})();</script>
+<script src="hairline/turni-figuras.js" defer></script>
 </body>
 </html>
