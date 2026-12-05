@@ -182,7 +182,7 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 .hl-fig figcaption{font-size:13px;color:var(--ink2);text-align:center;min-height:18px;font-variant-numeric:tabular-nums}
 .hl-agenda [data-hl]{--hairline-plate:var(--bg);--hairline-hi:var(--ac);--hairline-edge:#4d5a55;--hairline-mid:#8a948f;--hairline-lo:#c9cfc9;--hairline-stroke:1.1}
 @media (max-width:760px){.hl-que{grid-template-columns:1fr}.hl-agenda{max-width:340px}}
-#extras .rows{max-width:640px}#extras .row{padding:12px 0}#extras h3{font-size:16px;font-weight:600}#extras .row .p{font-size:16px}#extras .t3{margin:4px 0 0}
+.extras{margin-top:20px;border-top:1px solid var(--line);padding-top:4px}.extras summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:600;color:var(--ink)}.extras summary::-webkit-details-marker{display:none}.extras summary::after{content:'+';font-size:20px;color:var(--ac);transition:transform .2s}.extras[open] summary::after{transform:rotate(45deg)}.extras .rows{margin:8px 0}.extras .row{padding:10px 0}.extras h3{font-size:15px;font-weight:600}.extras .row .p{font-size:15px}.extras .t3{margin:4px 0 0;font-size:14px}
 </style>
 </head>
 <body>
@@ -260,7 +260,11 @@ footer p+p{margin-top:8px}footer a{color:inherit}
   <div class="wrap">
     <div class="head"><h2>Dos paquetes, precios claros</h2><p class="lead">La página se paga una vez, más una anualidad de dominio y hosting. Turni lleva mensualidad porque trabaja todos los días. Todos los precios incluyen IVA.</p></div>
     <div class="grid2">
-      <div class="card"><h3>Página web</h3><p class="t2">Para aparecer bien en Google y recibir clientes por WhatsApp.</p><div class="price"><b>$4,000</b><span class="t3">una vez, con el primer año de dominio y hosting</span></div><div class="price"><b>$2,000</b><span class="t3">al año desde el segundo año, para renovar dominio y hosting</span></div><ul class="check"><li>Página adaptada a celular con servicios, precios, horarios y ubicación</li><li>Dominio .com.mx, hosting y certificado de seguridad</li><li>Botón directo a tu WhatsApp</li><li>Perfil de Google Maps corregido y ligado a tu página</li><li>Soporte opcional: $579 al mes con 2 cambios y reporte, o $250 por cambio suelto</li></ul></div>
+      <div class="card"><h3>Página web</h3><p class="t2">Para aparecer bien en Google y recibir clientes por WhatsApp.</p><div class="price"><b>$4,000</b><span class="t3">una vez, con el primer año de dominio y hosting</span></div><div class="price"><b>$2,000</b><span class="t3">al año desde el segundo año, para renovar dominio y hosting</span></div><ul class="check"><li>Página adaptada a celular con servicios, precios, horarios y ubicación</li><li>Dominio .com.mx, hosting y certificado de seguridad</li><li>Botón directo a tu WhatsApp</li><li>Perfil de Google Maps corregido y ligado a tu página</li><li>Soporte opcional: $579 al mes con 2 cambios y reporte, o $250 por cambio suelto</li></ul><details class="extras" id="extras"><summary>Extras opcionales</summary><p class="t3">Se pagan una sola vez junto con la instalación. IVA incluido.</p><ul class="rows">
+      <li class="row precio"><div><h3>Página adicional</h3><p class="t3">Galería, equipo o una página por servicio</p></div><span class="p">$450</span></li>
+      <li class="row precio"><div><h3>Google Business a fondo</h3><p class="t3">Fotos, servicios, horarios y primeras publicaciones</p></div><span class="p">$600</span></li>
+      <li class="row precio"><div><h3>Sucursal adicional en Turni</h3><p class="t3">Instalación, más $1,159 al mes por sucursal</p></div><span class="p">$1,750</span></li>
+    </ul><p class="t3">¿Necesitas algo más, como logo, sitio bilingüe, correo o menú digital? Pregúntanos.</p></details></div>
       <div class="card ac"><p style="margin:0 0 10px"><span class="turni-logo" style="display:inline-flex;align-items:flex-end;gap:2px;line-height:1" role="img" aria-label="Turni"><span style="font:700 26px/1 Sora,Inter,sans-serif;letter-spacing:-.03em;color:#1c2421">turn</span><svg width="12" height="27" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="9" r="9" fill="#e9a23b"/><path d="M6.5 9l3 3 6-6" fill="none" stroke="#1c2421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="22" width="9" height="27" rx="2" fill="#1c2421"/></svg></span></p><h3>Página + agenda Turni</h3><p class="t2">Para negocios que trabajan con cita: barberías, salones, uñas, dentistas, consultorios, veterinarias y fisioterapia.</p><div class="price"><b>$6,000</b><span class="t3">instalación</span></div><div class="price"><b>$1,159</b><span class="t3">al mes por sucursal</span></div><p class="t3"><a href="fundadores.html">Primer mes gratis con el programa de fundadores →</a></p><ul class="check"><li>Todo lo del paquete Página web, con hosting y soporte incluidos en la mensualidad</li><li>Tus clientes apartan desde tu página o Google, a cualquier hora</li><li>Recordatorios y confirmaciones automáticos por WhatsApp</li><li>Lista de clientes con su historial de visitas</li><li>La dejamos configurada con tus servicios, horarios y empleados</li></ul></div>
     </div>
   </div>
@@ -276,18 +280,6 @@ footer p+p{margin-top:8px}footer a{color:inherit}
       <div class="card"><h3>Faltas a la vista</h3><p class="t2">Ves quién confirmó, quién faltó y cuántas citas recuperaste en el mes.</p></div>
     </div>
     <div class="card"><h3>La cuenta de las faltas</h3><p class="t2">Si se te pierden 8 citas al mes y cobras $350 por cita, son $2,800 al mes. Si los recordatorios evitan la mitad, recuperas $1,400. Turni cuesta $1,159 al mes.</p></div>
-  </div>
-</section>
-
-<section class="band" id="extras">
-  <div class="wrap">
-    <div class="head"><h2>Extras</h2><p class="t2">Si necesitas más, se agrega una sola vez a la instalación. IVA incluido.</p></div>
-    <ul class="rows">
-      <li class="row precio"><div><h3>Página adicional</h3><p class="t3">Galería, equipo o una página por servicio</p></div><span class="p">$450</span></li>
-      <li class="row precio"><div><h3>Google Business a fondo</h3><p class="t3">Fotos, servicios, horarios y primeras publicaciones</p></div><span class="p">$600</span></li>
-      <li class="row precio"><div><h3>Sucursal adicional en Turni</h3><p class="t3">Instalación, más $1,159 al mes por sucursal</p></div><span class="p">$1,750</span></li>
-    </ul>
-    <p class="t3">¿Necesitas algo más, como logo, sitio bilingüe, correo o menú digital? Pregúntanos.</p>
   </div>
 </section>
 
