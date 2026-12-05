@@ -16,7 +16,9 @@
    Mundo: la libreta de citas del mostrador. Papel cálido, renglones finos, horas en columna, tinta oscura, sello verde de "confirmó".
    Momentos: la agenda del día en el hero y la tarjeta de precio.
    Firma: el renglón de agenda (hora a la izquierda, línea fina, contenido) repetido en pasos, precios y preguntas. */
-:root{--bg:#f7f4ee;--card:#fff;--alt:#efeae0;--ink:#1c2421;--ink2:#4d5a55;--ink3:#4d5a55;--line:rgba(28,36,33,.1);--ac:#1f6f5c;--ac2:#185a4a;--acs:#e3eee8;--r:16px;--ease:cubic-bezier(.22,1,.36,1)}
+/* Tokens por función (biblia §11, ideas de Astryx). Parejas: texto sobre fondo 4.5:1, --on-ac sobre --ac y --ac2,
+   --ac2 sobre --acs; bordes de campos (--line-fuerte) 3:1. Si cambias uno, revisa su pareja. Cambios de estilo = aquí, no por sección. */
+:root{--bg:#f7f4ee;--card:#fff;--alt:#efeae0;--ink:#1c2421;--ink2:#4d5a55;--ink3:#4d5a55;--line:rgba(28,36,33,.1);--line-fuerte:rgba(28,36,33,.3);--ac:#1f6f5c;--ac2:#185a4a;--acs:#e3eee8;--on-ac:#fff;--r:16px;--r-el:10px;--h-ctl:48px;--h-ctl-sm:40px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,10 +41,10 @@ h3{font-size:19px;line-height:1.3;font-weight:500}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px}
 .card.ac{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .card h3+p{margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-weight:500;transition:background .16s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h-ctl);padding:0 20px;border-radius:var(--r-el);background:var(--ac);color:var(--on-ac);text-decoration:none;font-weight:500;transition:background .16s var(--ease)}
 .btn:hover{background:var(--ac2)}
-.btn2{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;transition:border-color .16s var(--ease)}
-.btn2:hover{border-color:rgba(31,27,22,.3)}
+.btn2{display:inline-flex;align-items:center;height:var(--h-ctl);padding:0 20px;border-radius:var(--r-el);border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;transition:border-color .16s var(--ease)}
+.btn2:hover{border-color:var(--line-fuerte)}
 .btn:focus-visible,.btn2:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .tag{display:inline-block;font-size:13px;padding:4px 10px;border-radius:8px;background:var(--acs);color:var(--ac2)}
 .check{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
@@ -73,7 +75,7 @@ h1,h2,h3,.logo{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em
 .nav{display:flex;gap:24px;font-size:15px}
 .nav a{text-decoration:none;color:var(--ink2)}
 .nav a:hover{color:var(--ink)}.menu-b{display:none}
-.top .btn{height:40px;padding:0 16px}
+.top .btn{height:var(--h-ctl-sm);padding:0 16px}
 .hero{padding:64px 0 96px}
 .hero .wrap{display:grid;gap:48px;grid-template-columns:1.05fr .95fr;align-items:center}
 .hero .lead{margin-top:24px}
@@ -170,6 +172,16 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 @media(max-width:1000px){.mk-cli{grid-template-columns:1fr;gap:24px}.ip-row{justify-content:flex-start}}
 @media(max-width:700px){.mk-img-real{width:820px;max-width:none}.ip-row{gap:16px;margin-right:-20px;padding-right:20px}.ip-row figure{flex-basis:170px}}
 @media(max-width:600px){.mk-dash{padding:16px}.mk-cal{grid-template-columns:40px repeat(2,minmax(0,1fr))}.mk-c3{display:none}.mk-kpis div{min-width:0;padding:6px 10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Reducir movimiento: nada pasa de lo mínimo si el sistema lo pide (biblia §11) */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* Turni en la principal + figuras hairline (hairline/turni-figuras.js) */
+.hl-que{display:grid;grid-template-columns:1fr minmax(280px,400px);gap:32px;align-items:center;margin-bottom:32px}
+.hl-que .head{margin-bottom:0}
+.hl-fig{margin:0;display:flex;flex-direction:column;gap:4px;width:100%}
+.hl-fig figcaption{font-size:13px;color:var(--ink2);text-align:center;min-height:18px;font-variant-numeric:tabular-nums}
+.hl-agenda [data-hl]{--hairline-plate:var(--bg);--hairline-hi:var(--ac);--hairline-edge:#4d5a55;--hairline-mid:#8a948f;--hairline-lo:#c9cfc9;--hairline-stroke:1.1}
+@media (max-width:760px){.hl-que{grid-template-columns:1fr}.hl-agenda{max-width:340px}}
 </style>
 </head>
 <body>
@@ -177,7 +189,7 @@ footer p+p{margin-top:8px}footer a{color:inherit}
   <div class="wrap">
     <a class="logo" href="#" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
     <input type="checkbox" id="menu" class="menu-t" hidden><label for="menu" class="menu-b" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
-    <div class="nav" onclick="document.getElementById('menu').checked=false"><a href="turni.html">Turni</a><a href="#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
+    <div class="nav" onclick="document.getElementById('menu').checked=false"><a href="#que-es">Turni</a><a href="#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
     <a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
   </div>
 </nav>
@@ -217,7 +229,7 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 
 <section class="band" id="que-es">
   <div class="wrap">
-    <div class="head"><p style="margin:0 0 16px"><span class="turni-logo" style="display:inline-flex;align-items:flex-end;gap:2px;line-height:1" role="img" aria-label="Turni"><span style="font:700 44px/1 Sora,Inter,sans-serif;letter-spacing:-.03em;color:#1c2421">turn</span><svg width="20" height="46" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="9" r="9" fill="#e9a23b"/><path d="M6.5 9l3 3 6-6" fill="none" stroke="#1c2421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="22" width="9" height="27" rx="2" fill="#1c2421"/></svg></span></p><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Estas son pantallas reales de Turni, con un negocio de ejemplo.</p></div>
+    <div class="hl-que"><div class="head"><p style="margin:0 0 16px"><span class="turni-logo" style="display:inline-flex;align-items:flex-end;gap:2px;line-height:1" role="img" aria-label="Turni"><span style="font:700 44px/1 Sora,Inter,sans-serif;letter-spacing:-.03em;color:#1c2421">turn</span><svg width="20" height="46" viewBox="0 0 22 50" aria-hidden="true"><circle cx="11" cy="9" r="9" fill="#e9a23b"/><path d="M6.5 9l3 3 6-6" fill="none" stroke="#1c2421" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="22" width="9" height="27" rx="2" fill="#1c2421"/></svg></span></p><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Estas son pantallas reales de Turni, con un negocio de ejemplo.</p></div><figure class="hl-fig hl-agenda"><div data-hl="agenda" aria-label="Una semana de citas en 3D: el día que señalas se levanta, hora por hora"></div><figcaption data-hl-read="agenda">semana de ejemplo</figcaption></figure></div>
 
     <figure class="mk-fig mk-panel">
       <figcaption><h3>Lo que ves tú</h3><p class="t2">La semana de tu negocio en una pantalla: cada cita con su hora, el cliente y con quién es. Desde la compu o el celular.</p></figcaption>
@@ -341,5 +353,6 @@ footer p+p{margin-top:8px}footer a{color:inherit}
 </footer>
 <div class="movil"><a class="btn" href="https://wa.me/52WHATSAPP">Escríbenos por WhatsApp</a></div>
 <script>(function(){var h=document.querySelector('.hero'),m=document.querySelector('.movil');if(!m)return;if(!h||!('IntersectionObserver' in window)){m.classList.add('ver');return}new IntersectionObserver(function(e){m.classList.toggle('ver',!e[0].isIntersecting)}).observe(h)})();</script>
+<script src="hairline/turni-figuras.js" defer></script>
 </body>
 </html>

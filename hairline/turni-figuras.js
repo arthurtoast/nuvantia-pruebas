@@ -1,8 +1,7 @@
 /*
  * Figuras de Turni hechas con hairline (MIT, (c) 2026 Lucas Marques,
  * github.com/lucasmarkes/hairline). Abajo: el kernel sin cambios, un montador
- * mínimo para esta web y las dos figuras (turni = la "i" del logo,
- * agenda = la semana de citas). Uso en el HTML:
+ * mínimo para esta web y las dos figuras (agenda = la semana de citas). Uso en el HTML:
  *   <div data-hl="turni" aria-label="..."></div> <p data-hl-read="turni"></p>
  *   <script src="hairline/turni-figuras.js" defer></script>
  * Las fuentes de las figuras viven en hairline/fuentes/.
@@ -723,7 +722,7 @@ var HL = (() => {
 /* /hairline kernel */
 /* Montador: monta cada figura en su [data-hl], con la intensidad media del rango. */
 (function () {
-  var TXT = { rest: { turni: "pendiente", agenda: "semana de ejemplo" } };
+  var TXT = { rest: { agenda: "semana de ejemplo" } };
   window.hairline = function (fig) {
     var ready = function () {
       document.querySelectorAll('[data-hl="' + fig.name + '"]').forEach(function (stage) {
@@ -738,100 +737,6 @@ var HL = (() => {
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
   };
-})();
-(function () {
-const {
-  Cam, clamp, circ, facing, fit, prism, proj, rings, unproj, spring, stepS,
-  mk, open, seg, pointer, put, register, disposer, solid,
-} = HL;
-
-const W = 8, H = 50, R = 16, T = 5, GAP = 7, PL = 30, R0 = 26, R1 = 110;
-const LAND = H + GAP;
-// The mark's check, in the source's units around the dot's centre, scaled to the coin.
-const CHECK = [[-4.5, 0], [-1.5, 3], [4.5, -3]].map(([a, b]) => [a * 2.3, b * 2.3]);
-const S2 = Math.SQRT1_2;
-
-function mount({ stage, svg, read }, value) {
-  const bag = disposer();
-  const C = Cam(45, 0.5, 2.25);
-  fit(C, [[-PL, -PL, -3], [PL, PL, -3], [PL, -PL, -3], [-PL, PL, -3], [0, 0, LAND + 46 + T + 4]], 200, 166);
-  const P = proj(C), front = facing(C);
-  let lift = value, over = null;
-
-  const g = mk("g", {}, svg);
-  const [pr, pi] = rings(-PL, -PL, PL, PL, 10, 2.2);
-  put(solid(g), prism(P, front, pr, pi, -3, 0));
-  const [sr, si] = rings(-W, -W, W, W, 3, 1.1);
-  const stem = solid(g);
-  put(stem, prism(P, front, sr, si, 0, H));
-  const guide = mk("path", { class: "dash nf" }, g);
-  const coin = solid(g);
-  const cring = circ(R, 48), cinner = circ(R - 1.4, 48);
-  const check = mk("path", { class: "nf" }, g);
-
-  const sp = spring(LAND + lift, { eps: 0.03 });
-  let drawn = NaN, lit = null;
-
-  function draw() {
-    const z = sp.x;
-    if (z === drawn) return;
-    drawn = z;
-    put(coin, prism(P, front, cring, cinner, z, z + T));
-    const top = z + T;
-    check.setAttribute("d", open(CHECK.map(([a, b]) => P((a + b) * S2, (b - a) * S2, top))));
-    guide.setAttribute("d", z - H > 2 ? seg(P(0, 0, H), P(0, 0, z)) : "");
-  }
-  function light(landed) {
-    if (landed === lit) return;
-    lit = landed;
-    check.classList.toggle("hi", landed);
-    coin.sil.classList.toggle("hi", !landed);
-  }
-
-  const B = register(stage, (dt) => {
-    const m = stepS(sp, dt);
-    draw();
-    return m;
-  });
-  bag.add(B.unregister);
-
-  function retarget() {
-    if (!over) {
-      sp.t = LAND + lift;
-      read.textContent = "rest";
-      light(false);
-    } else {
-      const d = Math.hypot(over[0], over[1]);
-      const k = clamp((d - R0) / (R1 - R0), 0, 1);
-      sp.t = LAND + lift * k;
-      read.textContent = k === 0 ? "confirmada" : `pendiente ${Math.round(lift * k)}`;
-      light(k === 0);
-    }
-    B.wake();
-  }
-
-  bag.add(pointer(stage, {
-    move: (p) => { over = unproj(C, p[0], p[1], H * 0.75); retarget(); },
-    leave: () => { over = null; retarget(); },
-  }));
-  bag.add(() => svg.replaceChildren());
-  light(false);
-  read.textContent = "rest";
-
-  return {
-    set: (v) => { lift = v; retarget(); },
-    destroy: bag.dispose,
-  };
-}
-
-hairline({
-  name: "turni",
-  means: "The dot of the Turni i floats while the visit is pending, and lands with its check lit when the pointer confirms it.",
-  rules: [1, 4, 5, 10],
-  range: [16, 30, 46],
-  tour: [[300, 150], [240, 175], [205, 160], null],
-  mount,
-});
 })();
 (function () {
 const {
