@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CUPO · opciones de color</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Comparador de fondos para la web de CUPO: 4 mini heros con la misma estructura. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e6e3de;color:#1f1b16;font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+main{max-width:1160px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;font-weight:500;margin:0 0 8px}
+.intro{color:#4e463d;margin:0 0 32px;max-width:40rem}
+.op{margin-bottom:40px}
+.op>h2{font-size:20px;font-weight:500;margin:0 0 4px}
+.op>p{margin:0 0 12px;color:#4e463d;font-size:15px}
+.sw{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.sw span{font-size:12px;border-radius:8px;padding:4px 8px;border:1px solid rgba(0,0,0,.1);font-variant-numeric:tabular-nums}
+.pv{border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,.12);background:var(--bg);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
+.nav b{font-weight:600}.nav b span{font-weight:400;color:var(--ink3)}
+.btn{display:inline-block;background:var(--btn);color:var(--btnt);border-radius:10px;padding:10px 16px;font-weight:500;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;padding:40px 24px;align-items:center;background:var(--hero,transparent);color:var(--heroink,inherit)}
+.hero h3{font-size:clamp(26px,3.6vw,40px);line-height:1.06;font-weight:500;letter-spacing:-.02em;margin:0}
+.hero p{color:var(--ink2h,var(--ink2));margin:14px 0 20px;max-width:30rem}
+.ag{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px}
+.ag div{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ag div:last-child{border:0}
+.ag i{font-style:normal;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ok{background:var(--acs);color:var(--ac2);border-radius:6px;padding:1px 7px;font-size:12px}
+.band{background:var(--alt);padding:28px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;color:var(--ink2)}
+.card b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.band{grid-template-columns:1fr}}
+.a{--bg:#f7f4ee;--alt:#efeae0;--card:#fff;--ink:#1f1b16;--ink2:#5e554a;--ink3:#665d52;--line:rgba(31,27,22,.09);--btn:#1f6f5c;--btnt:#fff;--acs:#e3eee8;--ac2:#185a4a}
+.b{--bg:#ffffff;--alt:#f3f4f3;--card:#fff;--ink:#14181a;--ink2:#4a5256;--ink3:#5d6569;--line:rgba(20,24,26,.1);--btn:#1f6f5c;--btnt:#fff;--acs:#e3eee8;--ac2:#185a4a}
+.c{--bg:#ffffff;--alt:#f3f4f3;--card:#fff;--ink:#14181a;--ink2:#4a5256;--ink3:#5d6569;--line:rgba(20,24,26,.1);--btn:#f2efe6;--btnt:#12302a;--acs:#e3eee8;--ac2:#185a4a;--hero:#1f6f5c;--heroink:#f4f1ea;--ink2h:#cfe3dc}
+.c .hero .ag{border-color:transparent}
+.d{--bg:#0f1d19;--alt:#13241f;--card:#182c26;--ink:#eef2ef;--ink2:#aebdb6;--ink3:#93a39c;--line:rgba(238,242,239,.1);--btn:#eae5d8;--btnt:#0f1d19;--acs:#1f4a3e;--ac2:#bfe3d5}
+</style></head><body><main>
+<h1>Opciones de fondo para la web de CUPO</h1>
+<p class="intro">Misma página, mismo verde de marca. Solo cambia el fondo. Cada vista muestra el inicio y una franja de tarjetas.</p>
+
+<section class="op"><h2>A · Crema (la actual)</h2><p>Cálida, tipo papel de libreta. Es la que marcó el detector como "fondo de IA de cajón".</p>
+<div class="sw"><span style="background:#f7f4ee">Fondo #f7f4ee</span><span style="background:#1f6f5c;color:#fff">Verde #1f6f5c</span></div>
+<div class="pv a" data-p></div></section>
+
+<section class="op"><h2>B · Blanco limpio</h2><p>Blanco con grises fríos y el mismo verde. Más sobria y profesional, menos cálida.</p>
+<div class="sw"><span style="background:#fff">Fondo #ffffff</span><span style="background:#f3f4f3">Franjas #f3f4f3</span><span style="background:#1f6f5c;color:#fff">Verde #1f6f5c</span></div>
+<div class="pv b" data-p></div></section>
+
+<section class="op"><h2>C · Blanco con inicio verde</h2><p>El verde de marca llena todo el inicio de orilla a orilla y el resto es blanco. Es la que más se recuerda.</p>
+<div class="sw"><span style="background:#1f6f5c;color:#fff">Inicio #1f6f5c</span><span style="background:#fff">Resto #ffffff</span><span style="background:#f2efe6">Botón #f2efe6</span></div>
+<div class="pv c" data-p></div></section>
+
+<section class="op"><h2>D · Verde noche</h2><p>Toda oscura, con verde muy profundo y el botón en hueso. Seria y elegante, aunque para un dentista puede sentirse pesada.</p>
+<div class="sw"><span style="background:#0f1d19;color:#eef2ef">Fondo #0f1d19</span><span style="background:#182c26;color:#eef2ef">Tarjetas #182c26</span><span style="background:#eae5d8">Botón #eae5d8</span></div>
+<div class="pv d" data-p></div></section>
+</main>
+<script>{
+const html=`<div class="nav"><b>CUPO <span>Monterrey</span></b><span class="btn">Escríbenos</span></div>
+<div class="hero"><div><h3>Página web y agenda de citas para negocios de Monterrey</h3><p>Te hacemos la página, te instalamos una agenda que manda recordatorios por WhatsApp y te la mantenemos cada mes.</p><span class="btn">Escríbenos por WhatsApp</span></div>
+<div class="ag"><div><span><i>10:00</i> Corte</span><span class="ok">Confirmó</span></div><div><span><i>10:45</i> Barba</span><span class="ok">Confirmó</span></div><div><span><i>11:30</i> Corte y barba</span><i>Recordatorio enviado</i></div><div><span><i>12:15</i> Libre</span><i>—</i></div></div></div>
+<div class="band"><div class="card"><b>Te buscan en Maps</b>Y no encuentran precios ni cómo apartar.</div><div class="card"><b>Citas en el chat</b>Se cruzan horarios entre cliente y cliente.</div><div class="card"><b>Las faltas cuestan</b>Cada falta es una hora pagada a nadie.</div></div>`;
+document.querySelectorAll('[data-p]').forEach(e=>e.innerHTML=html);
+}</script></body></html>
