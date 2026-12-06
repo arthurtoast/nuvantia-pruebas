@@ -234,7 +234,8 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
 .mas-turni+.cot{margin-top:24px}
 /* Rejilla plana: sin tarjeta, línea de tinta arriba (como renglón de libreta). Para listas de ideas cortas. */
 .cuatro{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.plano>div{border-top:1px solid var(--ink);padding-top:20px}.plano>div h3+p{margin-top:8px}
+.plano>div{border-top:1px solid var(--ink);padding-top:20px}
+.ejemplos a{text-decoration:none;display:grid;gap:16px}.ejemplos a:hover h3{text-decoration:underline}.ejemplos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:var(--r-el);border:1px solid var(--line)}.ejemplos>div{display:grid;gap:8px;align-content:start}.ejemplos+.t3{margin-top:32px}.plano>div h3+p{margin-top:8px}
 /* Preguntas: título fijo a la izquierda, lista a la derecha */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px;align-items:start}
 .faq .head{position:sticky;top:96px}
@@ -257,7 +258,7 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
   <div class="tp-w">
     <a class="tp-logo" href="#" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
     <input type="checkbox" id="menu" class="tp-t" hidden><label for="menu" class="tp-menu" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
-    <div class="tp-nav" onclick="document.getElementById('menu').checked=false"><a href="#que-es">Turni</a><a href="#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
+    <div class="tp-nav" onclick="document.getElementById('menu').checked=false"><a href="#que-es">Turni</a><a href="#ejemplos">Ejemplos</a><a href="#paquetes">Paquetes</a><a href="estilos.html">Estilos</a><a href="#como">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></div>
     <a class="tp-btn" href="https://wa.me/52WHATSAPP">Escríbenos</a>
   </div>
 </nav><!--/BARRA-->
@@ -320,6 +321,18 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
       </div>
     </div>
     <p class="t3 mk-nota">El panel y las tres primeras pantallas son capturas reales de Turni con un negocio y clientes de ejemplo. El recordatorio por WhatsApp es una maqueta.</p>
+  </div>
+</section>
+
+<section class="band alt" id="ejemplos">
+  <div class="wrap">
+    <div class="head"><h2>Así quedan las páginas</h2><p class="lead">Tres negocios de ejemplo, cada uno en un estilo distinto. Ábrelos en tu celular y prueba la reserva.</p></div>
+    <div class="grid3 plano ejemplos">
+      <div><a href="ejemplos/barberia.html"><img src="img/ejemplos/barberia.webp" width="1280" height="960" loading="lazy" alt="Página de ejemplo de una barbería, en estilo clásico verde oscuro y dorado"><h3>Barbería con reservas</h3></a><p class="t2">Estilo clásico. El cliente elige barbero, día y hora, y le llega su recordatorio.</p></div>
+      <div><a href="ejemplos/dentista.html"><img src="img/ejemplos/dentista.webp" width="1280" height="960" loading="lazy" alt="Página de ejemplo de un consultorio dental, en estilo suizo blanco y azul"><h3>Consultorio dental con agenda</h3></a><p class="t2">Estilo suizo. Precios claros, primera cita explicada y agenda en línea.</p></div>
+      <div><a href="ejemplos/carpinteria.html"><img src="img/ejemplos/carpinteria.webp" width="1280" height="960" loading="lazy" alt="Página de ejemplo de una carpintería, en estilo editorial con fotos grandes del taller"><h3>Carpintería sin citas</h3></a><p class="t2">Estilo editorial. Trabajos, cómo cotiza y un botón directo a WhatsApp.</p></div>
+    </div>
+    <p class="t3">Negocios, precios y calificaciones ficticios. En tu página van tus datos y tus fotos.</p>
   </div>
 </section>
 

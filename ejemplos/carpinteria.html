@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<!-- impeccable-disable cream-palette: papel del estilo editorial del menú de estilos, elegido a propósito -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Taller Encino, carpintería a medida en Santa Catarina (ejemplo de Nuvantia)</title>
+<meta name="description" content="Página de ejemplo hecha por Nuvantia: carpintería ficticia que cotiza por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Estilo: editorial (menú de estilos de Nuvantia), ajustado al negocio.
+   Producto: taller de carpintería en Santa Catarina; cocinas, closets y restauración a medida para casas de la zona.
+   Carácter: de oficio, franco, hecho a mano.
+   Mundo: tablón, lápiz de carpintero, viruta, banco de trabajo.
+   Momentos: la foto del taller a sangre y la galería de trabajos.
+   Firma: la franja color aserrín bajo los títulos, como la marca de lápiz sobre la tabla. */
+:root{
+  --bg:#efece4;--card:#f7f5ef;--alt:#e4dfd3;--ink:#141414;--ink2:#3d3a35;--ink3:#57534c;
+  --ac:#141414;--on-ac:#efece4;--ac2:#2e2b27;--saw:#e0a526;--line:rgba(20,20,20,.16);
+  --fd:Anton,Impact,"Arial Narrow",sans-serif;--ft:Newsreader,Georgia,serif;
+  --r:0;--max:1280px;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:19px/1.55 var(--ft);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:900px){.w{padding:0 40px}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:var(--fd);font-weight:400;line-height:.95;margin:0;overflow-wrap:break-word}
+h2{font-size:clamp(44px,6.4vw,88px)}
+h2::after{content:"";display:block;width:min(200px,40%);height:8px;background:var(--saw);margin-top:16px}
+h3{font-family:var(--ft);font-weight:500;font-size:24px;line-height:1.2;margin:0}
+p{margin:0}
+.t2{color:var(--ink2)}.t3{color:var(--ink3);font-size:16px}
+
+.demo{background:var(--ink);color:var(--bg);font-size:16px}
+.demo .w{display:flex;gap:16px;justify-content:space-between;align-items:center;padding-block:8px;flex-wrap:wrap}
+.demo a{font-weight:500}
+#demo-nota{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);padding:16px 20px;z-index:20}
+
+.top .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+.marca{font-family:var(--fd);font-size:30px;text-decoration:none;line-height:1}
+.top nav{display:flex;gap:24px;font-size:17px;align-items:center}
+.top nav a{text-decoration:none}
+.top nav a:not(.btn):hover{text-decoration:underline}
+@media(max-width:700px){.top nav a:not(.btn){display:none}}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;font:500 17px/1 var(--ft);text-decoration:none;border:2px solid var(--ac);border-radius:var(--r);cursor:pointer;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.btn{background:var(--ac);color:var(--on-ac)}
+.btn:hover{background:var(--ac2)}
+.btn2{background:var(--bg);color:var(--ink)}
+.btn2:hover{background:var(--alt)}
+.top .btn{height:40px;padding:0 16px}
+
+/* Hero editorial: foto a sangre, titular sobre un bloque de papel abajo a la izquierda */
+section.hero{padding:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:min(86vh,780px)}
+.hero img{grid-area:1/1;width:100%;height:100%;object-fit:cover;object-position:60% 25%}
+.hero .caja{grid-area:1/1;align-self:end;justify-self:start;z-index:1;background:var(--bg);margin:0 0 0 max(20px,calc((100% - var(--max))/2 + 40px));padding:32px 40px 40px 0;max-width:min(640px,calc(100% - 20px));display:grid;gap:20px}
+.hero h1{font-size:clamp(52px,7vw,100px)}
+.hero h1::after{content:"";display:block;width:min(240px,45%);height:8px;background:var(--saw);margin-top:16px}
+.hero p{font-size:21px;max-width:30ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){
+  .hero{min-height:0}
+  .hero img{grid-area:auto;height:auto;aspect-ratio:4/3}
+  .hero .caja{grid-area:auto;margin:0;padding:32px 20px 48px;max-width:none}
+}
+
+section{padding-block:112px}
+.alt{background:var(--alt)}
+.head{display:grid;gap:20px;margin-bottom:56px;max-width:40rem}
+.head p{font-size:21px}
+
+/* Trabajos: galería asimétrica, foto grande y lista */
+.gal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.gal .grande{width:100%;aspect-ratio:2/3;object-fit:cover}
+.gal .der{display:grid;gap:40px}
+.gal .der img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.lista li{display:grid;gap:4px;padding:20px 0;border-bottom:1px solid var(--line)}
+@media(max-width:800px){.gal{grid-template-columns:minmax(0,1fr)}.gal .grande{aspect-ratio:4/3}}
+
+/* Cómo trabajamos: renglones tipo agenda */
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);max-width:900px}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .h{font-family:var(--fd);font-size:28px;line-height:1.1}
+.row div{display:grid;gap:6px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+
+/* Banda de datos con el color de aserrín */
+.datos{background:var(--saw);color:var(--ink)}
+.datos .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.datos h2::after{background:var(--ink)}
+.datos .acts{margin-top:32px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.info>div{display:grid;gap:12px;align-content:start;border-top:2px solid var(--ink);padding-top:16px}
+.nota-g{font-family:var(--fd);font-size:88px;line-height:.9}
+.horas{list-style:none;margin:0;padding:0}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--line)}
+.datos .t2,.datos .t3{color:var(--ink)}
+@media(max-width:800px){.datos .w,.info{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding-block:48px;font-size:16px;color:var(--ink2)}
+footer .w{display:grid;gap:16px}
+footer details summary{cursor:pointer}
+footer details p{margin-top:8px;max-width:60ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="w"><span>Página de ejemplo hecha por Nuvantia. El taller y sus datos son ficticios.</span><a href="../index.html">¿Quieres una así?</a></div></div>
+<p id="demo-nota" hidden tabindex="-1" role="status">En la página real, este botón abre el WhatsApp, la llamada o el mapa del taller.</p>
+
+<header class="top"><div class="w">
+  <a class="marca" href="#">Taller Encino</a>
+  <nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#como">Cómo trabajamos</a><a href="#taller">Taller</a><a class="btn" href="#" data-demo>Cotizar</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <img src="img/carpinteria-taller.webp" width="1600" height="1067" alt="Carpintero marcando con lápiz y escuadra una tabla oscura sobre su banco de trabajo" fetchpriority="high">
+  <div class="caja">
+    <h1>Muebles a medida en Santa Catarina</h1>
+    <p>Mándanos foto y medidas; te cotizamos al día siguiente.</p>
+    <div class="acts"><a class="btn" href="#" data-demo>Cotizar por WhatsApp</a><a class="btn2" href="#trabajos">Ver trabajos</a></div>
+  </div>
+</section>
+
+<section id="trabajos"><div class="w">
+  <div class="head"><h2>Lo que hacemos</h2><p class="t2">Madera sólida y triplay de calidad, cortado y armado en nuestro taller.</p></div>
+  <div class="gal">
+    <img class="grande" src="img/carpinteria-sillas.webp" width="1067" height="1600" loading="lazy" alt="Sillas de madera en restauración apiladas sobre bancos del taller">
+    <div class="der">
+      <ul class="lista">
+        <li><h3>Cocinas integrales</h3><p class="t2">Gabinetes, alacenas y cubiertas a la medida de tu cocina.</p></li>
+        <li><h3>Closets y vestidores</h3><p class="t2">Puertas, cajones y entrepaños donde los necesitas.</p></li>
+        <li><h3>Restauración</h3><p class="t2">Sillas, mesas y roperos de familia, lijados y reforzados.</p></li>
+        <li><h3>Puertas de madera</h3><p class="t2">De entrada e interiores, con su marco e instalación.</p></li>
+      </ul>
+      <img src="img/carpinteria-cepillo.webp" width="1600" height="1143" loading="lazy" alt="Cepillo de carpintero de madera entre virutas">
+    </div>
+  </div>
+</div></section>
+
+<section id="como" class="alt"><div class="w">
+  <div class="head"><h2>Cómo trabajamos</h2><p class="t2">Sabes el precio total antes de que cortemos la primera tabla.</p></div>
+  <ol class="rows">
+    <li class="row"><span class="h">Hoy</span><div><h3>Nos mandas foto y medidas</h3><p class="t2">Por WhatsApp, aunque sean aproximadas.</p></div></li>
+    <li class="row"><span class="h">Mañana</span><div><h3>Te llega la cotización</h3><p class="t2">Por escrito, con material, tiempo de entrega y precio total.</p></div></li>
+    <li class="row"><span class="h">Antes de cortar</span><div><h3>Vamos a medir</h3><p class="t2">Confirmamos medidas en tu casa para que todo cierre al instalar.</p></div></li>
+    <li class="row"><span class="h">Entrega</span><div><h3>Instalado y limpio</h3><p class="t2">Lo armamos en su lugar y nos llevamos la basura.</p></div></li>
+  </ol>
+</div></section>
+
+<section id="taller" class="datos"><div class="w">
+  <div>
+    <h2>El taller</h2>
+    <div class="acts"><a class="btn" href="#" data-demo>Cotizar por WhatsApp</a></div>
+  </div>
+  <div class="info">
+    <div><span class="nota-g">4.7</span><p class="t2">de 5 en Google Maps</p><p class="t3">Calificación de ejemplo. En tu página va la real, con su liga a Google.</p></div>
+    <div><h3>Horario</h3><ul class="horas"><li><span>Lunes a viernes</span><span>8:00 a 18:00</span></li><li><span>Sábado</span><span>8:00 a 14:00</span></li></ul><p class="t2">Santa Catarina, Nuevo León.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p>Taller Encino, carpintería a medida. Santa Catarina, Nuevo León. Negocio ficticio para mostrar el trabajo de Nuvantia.</p>
+  <details><summary>Aviso de privacidad</summary><p>Ejemplo: el taller usa tu nombre, tu teléfono y las fotos que mandas solo para cotizar y hacer tu trabajo. No los comparte. Para borrarlos, escribe al WhatsApp del taller.</p></details>
+  <p class="t3">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Carpenter_working_on_an_item_4.jpg">Kambai Akau</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Wooden_chairs_in_workshop_awaiting_restoration_and_repair_in_a_rustic_setting.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Germany_Plane-with-wood-shavings-01.jpg">CEphoto, Uwe Aranas</a> (CC BY-SA 3.0), en Wikimedia Commons. Página hecha por <a href="../index.html">Nuvantia</a>.</p>
+</div></footer>
+<script src="reserva.js" defer></script>
+</body>
+</html>

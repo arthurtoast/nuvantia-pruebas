@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Barbería La Navaja, Mitras Centro (ejemplo de Nuvantia)</title>
+<meta name="description" content="Página de ejemplo hecha por Nuvantia: barbería ficticia con reservas en línea de Turni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;500&display=swap">
+<style>
+/* Estilo: clásico (menú de estilos de Nuvantia), ajustado al negocio.
+   Producto: barbería de barrio en Mitras Centro; cortes y barba para hombres que quieren llegar y sentarse.
+   Carácter: de oficio, sobrio, de barrio.
+   Mundo: madera oscura, cuero vino, azulejo verde, luz de foco.
+   Momentos: la foto del hero y el apartado de reserva.
+   Firma: doble filete dorado, como el de un letrero pintado a mano. */
+:root{
+  --bg:#13261f;--card:#1a3129;--alt:#0f1f19;--ink:#f3ead7;--ink2:#cfc5ae;--ink3:#b3a98f;
+  --ac:#c9a45c;--on-ac:#13261f;--ac2:#d8b774;--line:rgba(243,234,215,.12);--gold:rgba(201,164,92,.55);
+  --fd:"Cormorant Garamond",Georgia,serif;--ft:Lora,Georgia,serif;
+  --r:4px;--max:1200px;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--ft);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:900px){.w{padding:0 40px}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.05;margin:0;overflow-wrap:break-word}
+h2{font-size:clamp(36px,5vw,52px)}
+h3{font-size:24px;font-weight:500}
+p{margin:0}
+.t2{color:var(--ink2)}.t3{color:var(--ink3);font-size:15px}
+.filete{border:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);height:4px;margin:0;width:72px}
+
+/* Aviso de ejemplo */
+.demo{background:var(--ac);color:var(--on-ac);font-size:15px}
+.demo .w{display:flex;gap:16px;justify-content:space-between;align-items:center;padding-block:8px;flex-wrap:wrap}
+.demo a{font-weight:500}
+#demo-nota{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);padding:16px 20px;border-radius:var(--r);z-index:20}
+
+/* Barra */
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+.marca{font-family:var(--fd);font-size:28px;font-weight:600;text-decoration:none;line-height:1}
+.marca small{display:block;font:15px/1.4 var(--ft);color:var(--ink3)}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:var(--r);font:500 16px/1 var(--ft);text-decoration:none;cursor:pointer;border:1px solid var(--ac);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.btn{background:var(--ac);color:var(--on-ac)}
+.btn:hover{background:var(--ac2)}
+.btn2{background:transparent;color:var(--ink)}
+.btn2:hover{background:var(--card)}
+.top .btn{height:40px;padding:0 16px}
+
+/* Hero: foto a sangre a la derecha, texto sobre lo oscuro */
+section.hero{padding:0}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:min(88vh,760px)}
+.hero picture,.hero .foto{grid-area:1/1;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero::after{content:"";grid-area:1/1;background:linear-gradient(90deg,var(--bg) 18%,color-mix(in srgb,var(--bg) 85%,transparent) 42%,transparent 75%)}
+.hero .w{grid-area:1/1;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-block:64px}
+.hero h1{font-size:clamp(48px,7vw,84px);max-width:9ch;letter-spacing:-.01em}
+.hero p{font-size:20px;max-width:26ch;color:var(--ink2)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){
+  .hero{min-height:0}
+  .hero .foto{grid-area:auto;height:auto;aspect-ratio:4/3;order:-1}
+  .hero::after{display:none}
+  .hero .w{grid-area:auto;padding-block:32px 48px}
+}
+
+section{padding-block:96px}
+.alt{background:var(--alt)}
+.head{display:grid;gap:16px;margin-bottom:48px;max-width:36rem}
+
+/* Servicios en renglones */
+.serv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row .p{font-family:var(--fd);font-size:28px;font-weight:600;color:var(--ac);grid-row:span 2;align-self:center}
+.serv .foto2{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+@media(max-width:800px){.serv{grid-template-columns:minmax(0,1fr);gap:40px}.serv .foto2{aspect-ratio:16/10}}
+
+/* Reserva Turni */
+.rsv-sec .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+@media(max-width:900px){.rsv-sec .w{grid-template-columns:minmax(0,1fr);gap:32px}}
+.rsv{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:32px;display:grid;gap:24px}
+.rsv fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.rsv legend{font-family:var(--fd);font-size:22px;font-weight:600;padding:0;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{position:relative}
+.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ch span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);font-size:16px;transition:background-color .12s var(--ease),border-color .12s var(--ease)}
+.ch input:hover+span{border-color:var(--gold)}
+.ch input:checked+span{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.ch input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.ch input:disabled+span{text-decoration:line-through;color:var(--ink3);border-style:dashed}
+.ch input:disabled{cursor:not-allowed}
+.campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.campos{grid-template-columns:minmax(0,1fr)}.rsv{padding:24px 20px}}
+.campo{display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.campo input{height:48px;padding:0 14px;border-radius:var(--r);border:1px solid var(--ink3);background:var(--bg);color:var(--ink);font:16px var(--ft)}
+.campo input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.acepto{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink2)}
+.acepto input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.rsv-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.rsv-res{color:var(--ink2);font-size:16px}
+.rsv-ok{border:1px solid var(--ac);border-radius:var(--r);padding:16px 20px}
+.rsv-ok b{font-weight:500;color:var(--ac)}
+
+/* Calificación y visita */
+.visita{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+@media(max-width:800px){.visita{grid-template-columns:minmax(0,1fr);gap:40px}}
+.visita div{display:grid;gap:12px;align-content:start}
+.nota-g{font-family:var(--fd);font-size:72px;line-height:1;color:var(--ac);font-weight:600}
+.horas{list-style:none;margin:0;padding:0}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:15px;color:var(--ink3)}
+footer .w{display:grid;gap:16px}
+footer details summary{cursor:pointer;color:var(--ink2)}
+footer details p{margin-top:8px;max-width:60ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="w"><span>Página de ejemplo hecha por Nuvantia. El negocio, los precios y los datos son ficticios.</span><a href="../index.html">¿Quieres una así?</a></div></div>
+<p id="demo-nota" hidden tabindex="-1" role="status">En la página real, este botón abre el WhatsApp, la llamada o el mapa del negocio.</p>
+
+<header class="top"><div class="w">
+  <a class="marca" href="#">La Navaja<small>Barbería en Mitras Centro</small></a>
+  <a class="btn" href="#reserva">Reservar</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <img class="foto" src="img/barberia-hero.webp" width="1600" height="900" alt="Barbero haciendo un desvanecido a un cliente en un sillón de cuero vino, con luz cálida de foco" fetchpriority="high">
+  <div class="w">
+    <h1>Corte a navaja en Mitras</h1>
+    <p>Aparta tu silla en un minuto y llega directo a tu corte.</p>
+    <div class="acts"><a class="btn" href="#reserva">Reservar mi corte</a><a class="btn2" href="#" data-demo>WhatsApp</a></div>
+  </div>
+</section>
+
+<section id="servicios"><div class="w serv">
+  <div>
+    <div class="head"><hr class="filete"><h2>Servicios</h2><p class="t2">Precios de ejemplo, con IVA incluido.</p></div>
+    <ul class="rows">
+      <li class="row"><h3>Corte clásico</h3><span class="p">$180</span><span class="t3">40 minutos, con lavado</span></li>
+      <li class="row"><h3>Corte y barba</h3><span class="p">$260</span><span class="t3">1 hora, con toalla caliente</span></li>
+      <li class="row"><h3>Barba a navaja</h3><span class="p">$150</span><span class="t3">30 minutos</span></li>
+      <li class="row"><h3>Corte de niño</h3><span class="p">$140</span><span class="t3">30 minutos, hasta 12 años</span></li>
+    </ul>
+  </div>
+  <img class="foto2" src="img/barberia-navaja.webp" width="1600" height="900" loading="lazy" alt="Navaja, brocha de afeitar, toalla caliente y peine sobre la barra de madera">
+</div></section>
+
+<section id="reserva" class="rsv-sec alt"><div class="w">
+  <div class="head"><hr class="filete"><h2>Aparta tu silla</h2><p class="t2">Eliges barbero, día y hora. Un día antes te llega un recordatorio por WhatsApp.</p><p class="t3">Reservas con Turni. Esta es una demostración: no se guarda ni se envía nada.</p></div>
+  <form class="rsv" novalidate aria-label="Reservar cita">
+    <fieldset><legend>Servicio</legend><div class="chips">
+      <label class="ch"><input type="radio" name="servicio" value="Corte clásico" required><span>Corte clásico</span></label>
+      <label class="ch"><input type="radio" name="servicio" value="Corte y barba"><span>Corte y barba</span></label>
+      <label class="ch"><input type="radio" name="servicio" value="Barba a navaja"><span>Barba a navaja</span></label>
+      <label class="ch"><input type="radio" name="servicio" value="Corte de niño"><span>Corte de niño</span></label>
+    </div></fieldset>
+    <fieldset><legend>Barbero</legend><div class="chips">
+      <label class="ch"><input type="radio" name="con" value="Chema" required><span>Chema</span></label>
+      <label class="ch"><input type="radio" name="con" value="Toño"><span>Toño</span></label>
+      <label class="ch"><input type="radio" name="con" value="quien esté libre"><span>El que esté libre</span></label>
+    </div></fieldset>
+    <fieldset><legend>Día</legend><div class="chips">
+      <label class="ch"><input type="radio" name="dia" value="martes" required><span>Martes</span></label>
+      <label class="ch"><input type="radio" name="dia" value="miércoles"><span>Miércoles</span></label>
+      <label class="ch"><input type="radio" name="dia" value="jueves"><span>Jueves</span></label>
+      <label class="ch"><input type="radio" name="dia" value="viernes"><span>Viernes</span></label>
+      <label class="ch"><input type="radio" name="dia" value="sábado"><span>Sábado</span></label>
+    </div></fieldset>
+    <fieldset><legend>Hora</legend><div class="chips">
+      <label class="ch"><input type="radio" name="hora" value="10:00" required><span>10:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="11:00" disabled><span>11:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="12:00"><span>12:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="13:00"><span>13:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="16:00" disabled><span>16:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="17:00"><span>17:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="18:00"><span>18:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="19:00" disabled><span>19:00</span></label>
+    </div></fieldset>
+    <div class="campos">
+      <label class="campo">Tu nombre<input name="nombre" autocomplete="given-name" required></label>
+      <label class="campo">Tu WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9 ]{10,14}" required></label>
+    </div>
+    <label class="acepto"><input type="checkbox" required><span>Acepto el aviso de privacidad y recibir el recordatorio de mi cita por WhatsApp.</span></label>
+    <div class="rsv-pie"><span class="rsv-res" aria-live="polite">Elige servicio, día y hora</span><button type="button" class="btn rsv-go">Confirmar cita</button></div>
+    <p class="rsv-ok" hidden tabindex="-1" role="status">Listo. Tu cita: <b></b>. Un día antes te llega el recordatorio por WhatsApp; respondes 1 y queda confirmada.</p>
+  </form>
+</div></section>
+
+<section id="visita"><div class="w">
+  <div class="head"><hr class="filete"><h2>Visítanos</h2></div>
+  <div class="visita">
+    <div><span class="nota-g">4.8</span><p class="t2">de 5 en Google Maps</p><p class="t3">Calificación de ejemplo. En tu página va la real, con su liga a Google.</p></div>
+    <div><h3>Horario</h3><ul class="horas"><li><span>Martes a viernes</span><span>10:00 a 20:00</span></li><li><span>Sábado</span><span>9:00 a 18:00</span></li><li><span>Domingo y lunes</span><span>Cerrado</span></li></ul></div>
+    <div><h3>Dónde</h3><p class="t2">Mitras Centro, Monterrey, Nuevo León. Hay lugar para estacionarse enfrente.</p><a class="btn2" href="#" data-demo>Cómo llegar</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p>Barbería La Navaja, Mitras Centro, Monterrey. Negocio ficticio para mostrar el trabajo de Nuvantia.</p>
+  <details><summary>Aviso de privacidad</summary><p>Ejemplo: Barbería La Navaja usa tu nombre y tu WhatsApp solo para apartar tu cita y mandarte un recordatorio. No los comparte ni los usa para publicidad. Para borrarlos, escribe al WhatsApp del negocio.</p></details>
+  <p>Fotos generadas para este ejemplo. Página hecha por <a href="../index.html">Nuvantia</a>.</p>
+</div></footer>
+<script src="reserva.js" defer></script>
+</body>
+</html>

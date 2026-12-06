@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Consultorio Dental Alba, Cumbres (ejemplo de Nuvantia)</title>
+<meta name="description" content="Página de ejemplo hecha por Nuvantia: consultorio dental ficticio con citas en línea de Turni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Estilo: suizo (menú de estilos de Nuvantia), ajustado al negocio.
+   Producto: consultorio dental de una doctora en Cumbres; valoración, limpieza y tratamientos para familias.
+   Carácter: claro, ordenado, directo.
+   Mundo: luz de ventana, cerámica blanca, una pared azul cobalto.
+   Momentos: el titular grande sobre la foto del consultorio y la agenda en línea.
+   Firma: la regla negra gruesa bajo cada título, con un cuadro cobalto. */
+:root{
+  --bg:#ffffff;--card:#ffffff;--alt:#f3f4f6;--ink:#0b0b0b;--ink2:#3f3f46;--ink3:#52525b;
+  --ac:#1d4ed8;--on-ac:#ffffff;--ac2:#1e40af;--line:#0b0b0b;--ink-sub:#d4d4d8;--hair:rgba(11,11,11,.14);
+  --f:Archivo,"Helvetica Neue",Arial,sans-serif;
+  --r:0;--max:1240px;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:900px){.w{padding:0 40px}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+h1,h2,h3{font-weight:600;margin:0;overflow-wrap:break-word;letter-spacing:-.03em}
+h2{font-size:clamp(36px,5.4vw,64px);line-height:.95}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.t2{color:var(--ink2)}.t3{color:var(--ink3);font-size:15px}
+
+.demo{background:var(--ink);color:var(--bg);font-size:15px}
+.demo .w{display:flex;gap:16px;justify-content:space-between;align-items:center;padding-block:8px;flex-wrap:wrap}
+.demo a{font-weight:500}
+#demo-nota{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);padding:16px 20px;z-index:20}
+
+.top .w{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--hair)}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.marca::before{content:"";width:16px;height:16px;background:var(--ac)}
+.top nav{display:flex;gap:24px;font-size:16px}
+.top nav a:not(.btn){text-decoration:none;color:var(--ink2)}
+.top nav a:not(.btn):hover{color:var(--ink)}
+@media(max-width:700px){.top nav a:not(.btn){display:none}}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;font:500 16px/1 var(--f);text-decoration:none;cursor:pointer;border:2px solid var(--ac);border-radius:var(--r);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.btn{background:var(--ac);color:var(--on-ac)}
+.btn:hover{background:var(--ac2);border-color:var(--ac2)}
+.btn2{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn2:hover{background:var(--ink);color:var(--bg)}
+.top .btn{height:40px;padding:0 16px}
+
+/* Hero suizo: titular de lado a lado con regla gruesa, luego texto (1/3) y foto (2/3) */
+.hero{padding-block:48px 96px}
+.hero h1{font-size:clamp(52px,9.6vw,136px);line-height:.9;letter-spacing:-.045em;padding-bottom:24px;border-bottom:8px solid var(--line)}
+.hero .rej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;padding-top:24px}
+.hero .txt{display:grid;gap:24px;align-content:start}
+.hero .txt p{font-size:20px;max-width:24ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:800px){.hero{padding-block:32px 64px}.hero .rej{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}}
+
+section{padding-block:96px}
+.alt{background:var(--alt)}
+.tit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;border-top:8px solid var(--line);padding-top:24px;margin-bottom:48px}
+.tit h2::after{content:"";display:block;width:24px;height:24px;background:var(--ac);margin-top:24px}
+.tit p{font-size:20px;max-width:36ch;align-self:end}
+@media(max-width:800px){.tit{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* Servicios: tabla suiza en renglones */
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px 40px;padding:24px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.row:first-child{border-top:1px solid var(--line)}
+.row .p{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto}.row .t2{grid-column:1/-1;grid-row:2}}
+
+/* Primera cita: tres columnas sin tarjeta, con foto */
+.pasos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
+.pasos ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pasos li{display:grid;gap:8px;padding:24px 0;border-top:1px solid var(--line)}
+.pasos img{width:100%;height:100%;min-height:360px;object-fit:cover}
+@media(max-width:800px){.pasos{grid-template-columns:minmax(0,1fr)}.pasos img{min-height:0;aspect-ratio:4/3;order:-1}}
+
+/* Agenda Turni */
+.rsv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.rsv fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.rsv legend{font-size:20px;font-weight:600;padding:0;margin-bottom:12px;letter-spacing:-.01em}
+.rsv .ancho{grid-column:1/-1}
+@media(max-width:800px){.rsv{grid-template-columns:minmax(0,1fr);gap:32px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ch{position:relative}
+.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ch span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);font-size:16px;background:var(--bg);transition:background-color .12s var(--ease),color .12s var(--ease)}
+.ch input:hover+span{background:var(--alt)}
+.ch input:checked+span{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.ch input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.ch input:disabled+span{text-decoration:line-through;color:var(--ink3);border-color:var(--hair)}
+.ch input:disabled{cursor:not-allowed}
+.campo{display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.campo input{height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:16px var(--f)}
+.campo input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.acepto{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink2)}
+.acepto input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.rsv-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.rsv-res{color:var(--ink2)}
+.rsv-ok{background:var(--ac);color:var(--on-ac);padding:20px 24px}
+
+/* Datos */
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.datos>div{display:grid;gap:12px;align-content:start;border-top:1px solid var(--line);padding-top:24px}
+.nota-g{font-size:96px;line-height:.9;font-weight:600;letter-spacing:-.05em}
+.horas{list-style:none;margin:0;padding:0}
+.horas li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+@media(max-width:800px){.datos{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--ink);color:var(--bg);padding-block:48px;font-size:15px}
+footer .w{display:grid;gap:16px}
+footer .t3{color:var(--ink-sub)}
+footer details summary{cursor:pointer}
+footer details p{margin-top:8px;max-width:60ch;color:var(--ink-sub)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="w"><span>Página de ejemplo hecha por Nuvantia. El consultorio, la doctora, los precios y los datos son ficticios.</span><a href="../index.html">¿Quieres una así?</a></div></div>
+<p id="demo-nota" hidden tabindex="-1" role="status">En la página real, este botón abre el WhatsApp, la llamada o el mapa del consultorio.</p>
+
+<header class="top"><div class="w">
+  <a class="marca" href="#">Dental Alba</a>
+  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#primera">Primera cita</a><a href="#datos">Horario</a><a class="btn" href="#agenda">Agendar</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="w">
+  <h1>Tu dentista en Cumbres</h1>
+  <div class="rej">
+    <div class="txt">
+      <p>Agenda tu valoración en línea y recibe tu recordatorio por WhatsApp.</p>
+      <div class="acts"><a class="btn" href="#agenda">Agendar valoración</a><a class="btn2" href="#" data-demo>Llamar</a></div>
+    </div>
+    <img src="img/dentista-consultorio.webp" width="1600" height="900" alt="Consultorio dental con sillón blanco junto a una ventana y una pared azul" fetchpriority="high">
+  </div>
+</div></section>
+
+<section id="servicios" class="alt"><div class="w">
+  <div class="tit"><h2>Servicios</h2><p class="t2">Precios de ejemplo, totales y con IVA incluido. El precio final de cada tratamiento te lo damos por escrito en la valoración.</p></div>
+  <ul class="rows">
+    <li class="row"><h3>Valoración con radiografía</h3><span class="t2">30 minutos</span><span class="p">$350</span></li>
+    <li class="row"><h3>Limpieza dental</h3><span class="t2">45 minutos</span><span class="p">$700</span></li>
+    <li class="row"><h3>Resina</h3><span class="t2">Por pieza, 1 hora</span><span class="p">$900</span></li>
+    <li class="row"><h3>Blanqueamiento en consultorio</h3><span class="t2">Una sesión, 90 minutos</span><span class="p">$3,500</span></li>
+  </ul>
+</div></section>
+
+<section id="primera"><div class="w">
+  <div class="tit"><h2>Tu primera cita</h2><p class="t2">Sin sorpresas: sabes qué te van a hacer y cuánto cuesta antes de empezar.</p></div>
+  <div class="pasos">
+    <ol>
+      <li><h3>Revisión y radiografía</h3><p class="t2">La doctora revisa cada pieza y te enseña lo que ve.</p></li>
+      <li><h3>Plan y precio por escrito</h3><p class="t2">Te llevas las opciones, los tiempos y el costo total.</p></li>
+      <li><h3>Tú decides cuándo</h3><p class="t2">Agendas el tratamiento aquí mismo, en el horario que te acomode.</p></li>
+    </ol>
+    <img src="img/dentista-espejo.webp" width="1600" height="900" loading="lazy" alt="Dentista enseñándole a una paciente su sonrisa en un espejo de mano">
+  </div>
+</div></section>
+
+<section id="agenda" class="alt"><div class="w">
+  <div class="tit"><h2>Agenda en línea</h2><p class="t2">Eliges el día y la hora libres. Un día antes te llega un recordatorio por WhatsApp. Citas con Turni; esto es una demostración y no se guarda nada.</p></div>
+  <form class="rsv" novalidate aria-label="Agendar cita">
+    <fieldset class="ancho"><legend>Motivo</legend><div class="chips">
+      <label class="ch"><input type="radio" name="servicio" value="Valoración" required><span>Valoración</span></label>
+      <label class="ch"><input type="radio" name="servicio" value="Limpieza"><span>Limpieza</span></label>
+      <label class="ch"><input type="radio" name="servicio" value="Resina"><span>Resina</span></label>
+      <label class="ch"><input type="radio" name="servicio" value="Blanqueamiento"><span>Blanqueamiento</span></label>
+    </div></fieldset>
+    <fieldset><legend>Día</legend><div class="chips">
+      <label class="ch"><input type="radio" name="dia" value="lunes" required><span>Lunes</span></label>
+      <label class="ch"><input type="radio" name="dia" value="martes"><span>Martes</span></label>
+      <label class="ch"><input type="radio" name="dia" value="miércoles"><span>Miércoles</span></label>
+      <label class="ch"><input type="radio" name="dia" value="jueves"><span>Jueves</span></label>
+      <label class="ch"><input type="radio" name="dia" value="viernes"><span>Viernes</span></label>
+    </div></fieldset>
+    <fieldset><legend>Hora</legend><div class="chips">
+      <label class="ch"><input type="radio" name="hora" value="9:00" disabled><span>9:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="10:00" required><span>10:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="11:30"><span>11:30</span></label>
+      <label class="ch"><input type="radio" name="hora" value="13:00" disabled><span>13:00</span></label>
+      <label class="ch"><input type="radio" name="hora" value="16:30"><span>16:30</span></label>
+      <label class="ch"><input type="radio" name="hora" value="18:00"><span>18:00</span></label>
+    </div></fieldset>
+    <label class="campo">Nombre del paciente<input name="nombre" autocomplete="name" required></label>
+    <label class="campo">WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9 ]{10,14}" required></label>
+    <label class="acepto ancho"><input type="checkbox" required><span>Acepto el aviso de privacidad y recibir el recordatorio de mi cita por WhatsApp.</span></label>
+    <div class="rsv-pie ancho"><span class="rsv-res" aria-live="polite">Elige servicio, día y hora</span><button type="button" class="btn rsv-go">Confirmar cita</button></div>
+    <p class="rsv-ok ancho" hidden tabindex="-1" role="status">Listo. Tu cita: <b></b>. Un día antes te llega el recordatorio por WhatsApp; respondes 1 y queda confirmada.</p>
+  </form>
+</div></section>
+
+<section id="datos"><div class="w">
+  <div class="datos">
+    <div><span class="nota-g">4.9</span><p class="t2">de 5 en Google Maps</p><p class="t3">Calificación de ejemplo. En tu página va la real, con su liga a Google.</p></div>
+    <div><h3>Horario</h3><ul class="horas"><li><span>Lunes a viernes</span><span>9:00 a 19:00</span></li><li><span>Sábado</span><span>9:00 a 14:00</span></li><li><span>Domingo</span><span>Cerrado</span></li></ul></div>
+    <div><h3>Dónde</h3><p class="t2">Cumbres, Monterrey, Nuevo León. Consultorio en planta baja, con estacionamiento.</p><a class="btn2" href="#" data-demo>Cómo llegar</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p>Consultorio Dental Alba, Cumbres, Monterrey. Responsable: Dra. Mariana Alba, cirujana dentista. Cédula profesional 0000000 (ejemplo), Universidad Autónoma de Nuevo León.</p>
+  <details><summary>Aviso de privacidad</summary><p>Ejemplo: el consultorio usa tu nombre y tu WhatsApp solo para tu cita y su recordatorio. La agenda no guarda diagnósticos ni historial clínico. Para borrar tus datos, escribe al WhatsApp del consultorio.</p></details>
+  <p class="t3">Consultorio ficticio. Fotos generadas para este ejemplo. Página hecha por <a href="../index.html">Nuvantia</a>.</p>
+</div></footer>
+<script src="reserva.js" defer></script>
+</body>
+</html>
