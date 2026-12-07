@@ -2,8 +2,9 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f4ee">
 <title>Nuvantia Software</title>
 <link rel="icon" type="image/svg+xml" href="brand/nuvantia-simbolo.svg">
 <meta name="description" content="Páginas web y agenda de citas con recordatorios por WhatsApp para negocios en Monterrey y todo México.">
@@ -23,6 +24,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
+.btn,.btn2,summary,label{touch-action:manipulation}
+.salto{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--r-el);text-decoration:none}.salto:focus{top:12px}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(38px,6vw,64px);line-height:1.04;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
@@ -124,7 +127,7 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
   .band{padding:72px 0}
   .card{padding:24px}
   .row{grid-template-columns:72px 1fr;gap:16px}
-  .movil{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20}
+  .movil{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20}
   .movil .btn{flex:1}
   .top .btn{display:none}
   .movil{opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
@@ -254,6 +257,7 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
 </style>
 </head>
 <body>
+<a class="salto" href="index.html#contenido">Saltar al contenido</a>
 <!--BARRA--><nav class="tp" aria-label="Principal">
   <div class="tp-w">
     <a class="tp-logo" href="index.html" aria-label="Nuvantia Software, inicio"><svg xmlns="http://www.w3.org/2000/svg" width="153" height="34" viewBox="0 0 360 80" aria-hidden="true" focusable="false" aria-label="Nuvantia Software"><rect x="0" y="6" width="68" height="68" rx="18" fill="#1F6F5C"/><path d="M19.6 54.4V37.4a14.4 14.4 0 0 1 28.8 0v17" fill="none" stroke="#F7F4EE" stroke-width="6.5" stroke-linecap="round"/><text x="86" y="46" font-family="Sora, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.4" fill="#1C2421">nuvantia<tspan fill="#1F6F5C">.</tspan></text><text x="89" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="6" fill="#4D5A55">SOFTWARE</text></svg></a>
@@ -263,7 +267,7 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
   </div>
 </nav><!--/BARRA-->
 
-<main class="band legal" id="aviso">
+<main class="band legal" id="contenido">
   <div class="wrap">
     <h1>Aviso de privacidad</h1>
     <p class="t3">Última actualización: [PENDIENTE: fecha de publicación]</p>
