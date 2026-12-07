@@ -134,13 +134,7 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
   .movil.ver{opacity:1;pointer-events:auto;transform:none}
 }
 /* Maquetas de "Qué es Turni" */
-.mk-fig{margin:0}
-.mk-fig figcaption{margin-top:20px;max-width:34rem}
-.mk-fig figcaption p{margin-top:6px}
 .mk-trio{margin-top:64px;align-items:start}
-.mk-nota{margin-top:32px}
-.mk-win{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -32px var(--sombra)}
-.mk-bar{display:flex;align-items:center;height:40px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--panel-bar);font-size:13px;color:var(--ink3)}
 .mk-dash{padding:24px}
 .mk-dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:20px}
 .mk-dhead>div:first-child b{display:block;font-weight:500;font-size:20px}
@@ -189,21 +183,85 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
 .mini-b span{font-size:11px;color:var(--ink2)}
 .mini-pic{height:56px;border-radius:4px;background:linear-gradient(180deg,var(--img1),var(--img2));margin-top:4px}
 @media(max-width:860px){.cierre-g{grid-template-columns:1fr;gap:40px}.cierre-g .mk-phone{margin:0 auto}}
-.mk-scroll{overflow-x:auto}
-.mk-img-real{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(var(--negro) 82%,transparent);mask-image:linear-gradient(var(--negro) 82%,transparent)}
-.mk-panel figcaption{margin:0 0 24px}
-.mk-cli{margin-top:72px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
-.mk-cli-txt p{margin-top:6px}
-.ip-row{display:flex;justify-content:space-between;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 48px;margin:0 -24px -36px}
-.ip-row figure{margin:0;flex:0 0 190px;scroll-snap-align:start}
-.ip{position:relative;padding:7px;border-radius:36px;background:var(--bisel);box-shadow:inset 0 0 0 1.5px var(--bisel-luz),0 0 0 1px var(--bisel-sombra),0 28px 44px -28px var(--sombra)}
-.ip img{display:block;width:100%;height:auto;border-radius:29px}
-.ip::before{content:"";position:absolute;top:12px;left:50%;width:56px;height:17px;margin-left:-28px;border-radius:10px;background:var(--negro)}
-.ip::after{content:"";position:absolute;bottom:11px;left:50%;width:62px;height:4px;margin-left:-31px;border-radius:3px;background:var(--negro);opacity:.8}
-.ip-row figcaption{margin-top:12px;font-size:14px;color:var(--ink2);text-align:center}
-@media(max-width:1000px){.mk-cli{grid-template-columns:1fr;gap:24px}.ip-row{justify-content:flex-start}}
-@media(max-width:700px){.mk-img-real{width:820px;max-width:none}.ip-row{gap:16px;margin-right:-20px;padding-right:20px}.ip-row figure{flex-basis:170px}}
 @media(max-width:600px){.mk-dash{padding:16px}.mk-cal{grid-template-columns:40px repeat(2,minmax(0,1fr))}.mk-c3{display:none}.mk-kpis div{min-width:0;padding:6px 10px}}
+
+/* Turni vivo (#que-es): agenda que se llena y teléfono que sigue al mouse */
+#que-es{--deep:#12392f;--amb:#e9a23b}
+#que-es .verde{margin-top:48px}
+#que-es .cli{padding-bottom:0}
+/* ---------- PANEL ---------- */
+#que-es .verde{background:var(--deep);color:#eef5f1;padding:72px 0 96px;position:relative;overflow:hidden;isolation:isolate}
+#que-es .verde::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px circle at var(--gx,70%) var(--gy,30%),rgba(233,162,59,.18),transparent 60%)}
+#que-es .ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:36px}
+#que-es .ph p{color:#b9d1c8;margin-top:12px;max-width:34rem}
+#que-es .kpis{display:flex;gap:28px;flex-wrap:wrap}
+#que-es .kpi b{display:block;font:700 clamp(34px,4vw,48px)/1 Sora,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+#que-es .kpi span{font-size:14px;color:#b9d1c8}
+#que-es .kpi.pulso b{animation:pul .6s ease-out}
+@keyframes pul{40%{color:var(--amb);transform:scale(1.08)}}
+#que-es .stage{perspective:1600px}
+#que-es .win{background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 60px 90px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,0deg));transform-origin:50% 0;transition:transform .5s cubic-bezier(.22,1,.36,1);overflow:hidden}
+#que-es .wbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:#faf8f4}
+#que-es .wbar b{font:600 18px Sora,sans-serif}#que-es .wbar small{display:block;color:var(--ink2);font-size:13px}
+#que-es .fil{display:flex;gap:6px;flex-wrap:wrap}
+#que-es .fil button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:500 14px Inter;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px}
+#que-es .fil button i{width:9px;height:9px;border-radius:50%}
+#que-es .fil button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#que-es .paso:focus-visible,#que-es .fil button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+#que-es .cal{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));position:relative;overflow-x:auto}
+#que-es .dh{padding:10px 4px;text-align:center;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+#que-es .dh.hoy{color:var(--ac);font-weight:600}
+#que-es .col{position:relative;border-left:1px solid var(--line);height:calc(var(--rows)*52px)}
+#que-es .col.hoy{background:rgba(227,238,232,.55)}
+#que-es .hrs{height:calc(var(--rows)*52px)}#que-es .hrs span{display:block;height:52px;font-size:12px;color:var(--ink2);text-align:right;padding-right:8px;transform:translateY(-8px);font-variant-numeric:tabular-nums}
+#que-es .grid-l{position:absolute;inset:0;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 52px);pointer-events:none}
+#que-es .tv-ev{position:absolute;left:4px;right:4px;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.3;background:var(--c2);border-left:3px solid var(--c);overflow:hidden;cursor:default;transition:opacity .3s,transform .3s,box-shadow .3s;animation:ent .5s cubic-bezier(.22,1.3,.36,1) both;animation-delay:var(--d,0s)}
+#que-es .tv-ev b{display:block;font-weight:600;font-variant-numeric:tabular-nums}#que-es .tv-ev span{color:var(--ink2)}
+#que-es .tv-ev:hover{transform:scale(1.04);box-shadow:0 10px 24px -10px rgba(0,0,0,.35);z-index:3}
+#que-es .tv-ev.tv-off{opacity:.12}
+#que-es .tv-ev.nuevo{animation:cae .9s cubic-bezier(.22,1.4,.36,1) both;box-shadow:0 0 0 2px var(--amb),0 0 30px rgba(233,162,59,.6)}
+#que-es .tv-ev .tv-ok{position:absolute;top:5px;right:6px;width:16px;height:16px;border-radius:50%;background:#25a35a;display:grid;place-items:center;animation:pop .4s cubic-bezier(.22,1.6,.36,1)}
+#que-es .tv-ev .tv-ok::after{content:"";width:6px;height:3px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+@keyframes ent{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes cae{0%{opacity:0;transform:translateY(-120px) scale(1.3)}}
+@keyframes pop{from{transform:scale(0)}}
+#que-es .ahora{position:absolute;left:0;right:0;height:2px;background:var(--amb);z-index:4;pointer-events:none}
+#que-es .ahora::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--amb)}
+#que-es .toast{position:absolute;right:20px;bottom:20px;z-index:6;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center;max-width:300px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transform:translateY(20px);opacity:0;transition:all .4s cubic-bezier(.22,1,.36,1)}
+#que-es .toast.tv-ver{transform:none;opacity:1}
+#que-es .toast i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700}
+#que-es .tv-nota{color:#9fbcb1;font-size:13px;margin-top:18px}
+/* ---------- CLIENTE ---------- */
+#que-es .cli{padding:96px 0;position:relative}
+#que-es .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+#que-es .pasos{display:grid;gap:8px}
+#que-es .paso{all:unset;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-radius:14px;cursor:pointer;position:relative;overflow:hidden;transition:background .3s}
+#que-es .paso:focus-visible{outline:3px solid var(--amb)}
+#que-es .paso .n{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acs);color:var(--ac);font:600 15px Sora,sans-serif;transition:all .3s}
+#que-es .paso b{font:600 18px Sora,sans-serif}#que-es .paso small{color:var(--ink2);font-size:14px}
+#que-es .paso.tv-on{background:#fff;box-shadow:0 14px 30px -20px rgba(31,27,22,.4)}
+#que-es .paso.tv-on .n{background:var(--ac);color:#fff}
+#que-es .paso .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);width:0}
+#que-es .paso.tv-on .bar{animation:llena var(--t,4.5s) linear forwards}
+@keyframes llena{to{width:100%}}
+#que-es .esc{perspective:1200px;display:grid;place-items:center;position:relative;padding:20px 0}
+#que-es .tel{width:min(320px,74vw);position:relative;padding:9px;border-radius:48px;background:var(--bisel);box-shadow:inset 0 0 0 2px #48484a,0 0 0 1px #0d0d0e,0 50px 80px -30px rgba(31,27,22,.55);transform:rotateX(var(--trx,0deg)) rotateY(var(--try,-8deg));transition:transform .4s ease-out;transform-style:preserve-3d}
+#que-es .tel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 35%);pointer-events:none}
+#que-es .scr{position:relative;border-radius:40px;overflow:hidden;aspect-ratio:585/1266;background:#fff}
+#que-es .scr img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.04) translateX(20px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+#que-es .scr img.tv-on{opacity:1;transform:none}
+#que-es .isla{position:absolute;top:18px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:2}
+#que-es .dedo{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(31,111,92,.35);border:2px solid rgba(31,111,92,.8);z-index:3;pointer-events:none;opacity:0;transform:scale(.6)}
+#que-es .dedo.tap{animation:tap .9s ease-out}
+@keyframes tap{20%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.3)}}
+#que-es .flota{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 20px 40px -18px rgba(31,27,22,.45);display:flex;gap:10px;align-items:center;white-space:nowrap;transform:translate(var(--fx,0),var(--fy,0));transition:transform .5s ease-out,opacity .4s;z-index:4}
+#que-es .flota i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:700;flex:none}
+#que-es .f1{top:12%;left:-6%}#que-es .f2{top:46%;right:-10%}#que-es .f3{bottom:10%;left:-2%}
+#que-es .flota.dim{opacity:.35}
+#que-es .lado{display:grid;gap:20px}
+#que-es .lado p{color:var(--ink2)}
+@media(max-width:1000px){#que-es .cg{grid-template-columns:1fr}#que-es .esc{order:-1}#que-es .f2{right:0}#que-es .f1{left:0}#que-es .ph{grid-template-columns:1fr}}
+@media(max-width:700px){#que-es .flota{display:none}#que-es .cal{grid-template-columns:44px repeat(7,112px)}#que-es .win{transform:none}#que-es .flota{font-size:13px}#que-es .f1{top:4%}#que-es .f3{bottom:4%}}
 
 /* Reducir movimiento: nada pasa de lo mínimo si el sistema lo pide (biblia §11) */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
@@ -306,30 +364,84 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
 
 <section class="band" id="que-es">
   <div class="wrap">
-    <div class="hl-que"><div class="head"><p class="turni-arriba"><span class="turni-logo tl-g" role="img" aria-label="Turni"><span>turn</span><svg viewBox="0 0 22 50" aria-hidden="true"><circle class="tl-p" cx="11" cy="9" r="9"/><path class="tl-v" d="M6.5 9l3 3 6-6"/><rect class="tl-i" x="6.5" y="22" width="9" height="27" rx="2"/></svg></span></p><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Estas son pantallas reales de Turni, con un negocio de ejemplo.</p></div><figure class="hl-fig hl-agenda"><div data-hl="agenda" aria-label="Una semana de citas en 3D: el día que señalas se levanta, hora por hora"></div><figcaption data-hl-read="agenda">semana de ejemplo</figcaption></figure></div>
-
-    <figure class="mk-fig mk-panel">
-      <figcaption><h3>Lo que ves tú</h3><p class="t2">La semana de tu negocio en una pantalla: cada cita con su hora, el cliente y con quién es. Desde la compu o el celular.</p></figcaption>
-      <div class="mk-win">
-        <div class="mk-bar">Panel de Turni, agenda de la semana</div>
-        <div class="mk-scroll"><img class="mk-img-real" src="img/cupo/panel-semana.webp" width="1600" height="583" alt="Agenda semanal de Turni de una barbería de ejemplo: citas de lunes a sábado, cada una con hora, cliente y barbero"></div>
-      </div>
-    </figure>
-
-    <div class="mk-cli">
-      <div class="mk-cli-txt">
-        <h3>Lo que ve tu cliente</h3>
-        <p class="t2">Abre tu enlace desde Google, Instagram o WhatsApp y aparta solo, sin crear cuenta. También puede agendar platicando por chat.</p>
-      </div>
-      <div class="ip-row">
-        <figure><div class="ip"><img src="img/cupo/iphone-inicio.webp" width="585" height="1266" loading="lazy" alt="Página de reserva de la barbería de ejemplo en un iPhone, con datos de contacto y la opción de elegir barbero"></div><figcaption>Elige con quién</figcaption></figure>
-        <figure><div class="ip"><img src="img/cupo/iphone-hora.webp" width="585" height="1266" loading="lazy" alt="Selección de día y hora en el iPhone; las horas ocupadas aparecen tachadas"></div><figcaption>Escoge día y hora</figcaption></figure>
-        <figure><div class="ip"><img src="img/cupo/iphone-listo.webp" width="585" height="1266" loading="lazy" alt="Pantalla de cita apartada con fecha, hora, barbero y dirección"></div><figcaption>Recibe su confirmación</figcaption></figure>
-        <figure><div class="ip"><img src="img/cupo/iphone-whatsapp.webp" width="585" height="1266" loading="lazy" alt="Ejemplo de recordatorio por WhatsApp: el cliente responde 1 y su cita queda confirmada"></div><figcaption>Y su recordatorio</figcaption></figure>
-      </div>
-    </div>
-    <p class="t3 mk-nota">El panel y las tres primeras pantallas son capturas reales de Turni con un negocio y clientes de ejemplo. El recordatorio por WhatsApp es una maqueta.</p>
+    <div class="hl-que"><div class="head"><p class="turni-arriba"><span class="turni-logo tl-g" role="img" aria-label="Turni"><span>turn</span><svg viewBox="0 0 22 50" aria-hidden="true"><circle class="tl-p" cx="11" cy="9" r="9"/><path class="tl-v" d="M6.5 9l3 3 6-6"/><rect class="tl-i" x="6.5" y="22" width="9" height="27" rx="2"/></svg></span></p><h2>¿Qué es Turni?</h2><p class="lead">Tu página web, tu agenda y los recordatorios en un solo sistema. Mira cómo se mueve la semana de una barbería de ejemplo.</p></div><figure class="hl-fig hl-agenda"><div data-hl="agenda" aria-label="Una semana de citas en 3D: el día que señalas se levanta, hora por hora"></div><figcaption data-hl-read="agenda">semana de ejemplo</figcaption></figure></div>
   </div>
+<div class="verde" id="tv-panel"><div class="wrap">
+<div class="ph"><div><h3>Lo que ves tú: tu semana, llenándose sola</h3><p>Cada cita con su hora, su cliente y con quién es. Las reservas nuevas caen aquí mientras tú atiendes.</p></div>
+<div class="kpis"><div class="kpi" id="k1"><b id="nCitas">29</b><span>citas esta semana</span></div><div class="kpi" id="k2"><b id="nConf">21</b><span>ya confirmaron</span></div></div></div>
+<div class="stage"><div class="win" id="win">
+<div class="wbar"><div><b>7 – 13 dic 2026</b><small>Barbería La Navaja · ejemplo</small></div>
+<div class="fil" id="fil"></div></div>
+<div style="position:relative"><div class="cal" id="cal" style="--rows:7"></div>
+<div class="toast" id="toast"><i></i><span></span></div></div>
+</div></div>
+<p class="tv-nota">Negocio, clientes y citas de ejemplo. Así se ve el panel de Turni; las reservas nuevas de esta demo son simuladas.</p>
+</div></div>
+
+<div class="cli" id="cliente"><div class="wrap cg">
+<div class="lado"><h3>Lo que ve tu cliente</h3><p>Abre tu enlace desde Google, Instagram o WhatsApp y aparta solo, sin crear cuenta.</p>
+<div class="pasos" id="pasos"></div></div>
+<div class="esc" id="esc">
+<div class="tel" id="tel"><div class="scr" id="scr"><div class="isla"></div><div class="dedo" id="dedo"></div>
+<img class="tv-on" src="img/cupo/iphone-inicio.webp" alt="Página de reserva de la barbería de ejemplo, con datos de contacto y opción de elegir barbero">
+<img loading="lazy" src="img/cupo/iphone-hora.webp" alt="Selección de día y hora; las horas ocupadas aparecen tachadas">
+<img loading="lazy" src="img/cupo/iphone-listo.webp" alt="Pantalla de cita apartada con fecha, hora, barbero y dirección">
+<img loading="lazy" src="img/cupo/iphone-whatsapp.webp" alt="Recordatorio por WhatsApp: el cliente responde 1 y su cita queda confirmada">
+</div></div>
+<div class="flota f1" data-k="-.6"><i style="background:var(--ac)">✓</i>Sin crear cuenta</div>
+<div class="flota f2" data-k=".9"><i style="background:var(--amb)">12</i>Martes 8 · 12:00 con Luis</div>
+<div class="flota f3" data-k="-.4"><i style="background:#25a35a">1</i>Responde 1 para confirmar</div>
+</div>
+<div class="lado"><p class="sora" style="font-size:22px;color:var(--ink);font-weight:600;line-height:1.25" id="frase">Encuentra tu negocio y elige con quién quiere su cita.</p>
+<p>Lo que el cliente aparta aquí aparece solo en tu agenda de arriba, y un día antes le llega su recordatorio por WhatsApp.</p>
+<a class="btn" href="#tv-panel" id="verAgenda">Ver cómo cae en la agenda</a></div>
+</div>
+<div class="wrap"><p class="t3">Las tres primeras pantallas son capturas reales de Turni con un negocio de ejemplo. El recordatorio por WhatsApp es una maqueta.</p></div>
+</div>
+<script>{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const B={Luis:['#1f6f5c','#e3eee8'],Jorge:['#9b3d23','#f1e1da'],Beto:['#b8892d','#f6ecd6']};
+const dias=['Lun 7','Mar 8','Mié 9','Jue 10','Vie 11','Sáb 12','Dom 13'],HOY=4,H0=10,ROWS=7;
+const E=[[0,10,'Daniel G.','Luis',1],[0,11,'Iván P.','Luis',1],[0,12.5,'Raúl T.','Jorge',1],[1,10.5,'Óscar M.','Beto',1],[1,13,'Andrés V.','Luis',1],[2,10,'Diego L.','Jorge',1],[2,11,'Mateo F.','Beto',1],[2,12,'Carlos N.','Jorge',1],[2,15,'Tomás A.','Luis',0],[3,10,'Javier Q.','Jorge',1],[3,11.5,'Sergio B.','Luis',1],[3,14,'Gael H.','Beto',0],[4,10,'Marco I.','Luis',1],[4,11,'Adrián O.','Jorge',1],[4,12,'Fer U.','Beto',0],[4,13,'Saúl Y.','Luis',1],[5,10,'Alan J.','Beto',1],[5,11,'Joel P.','Beto',1],[5,12,'Ulises R.','Luis',1],[5,13,'Iker S.','Jorge',1],[5,14,'Nico V.','Luis',0],[5,15,'Pablo D.','Jorge',0],[1,15,'Rubén K.','Jorge',1],[0,14,'Emilio Z.','Beto',1],[3,13,'Leo M.','Luis',1],[2,13.5,'Bruno A.','Beto',0],[1,11.5,'Kevin X.','Luis',0],[4,15,'Omar P.','Beto',1]];
+const NUEVAS=[[4,16,'Ana R.','Luis'],[5,16,'Mario E.','Beto'],[6,11,'Diana S.','Jorge'],[3,15,'Saúl M.','Luis'],[6,12.5,'Toño G.','Beto']];
+const cal=document.getElementById('cal'),fil=document.getElementById('fil');
+const hh=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+':'+(m?String(m).padStart(2,'0'):'00')};
+cal.innerHTML='<div class="dh"></div>'+dias.map((d,i)=>`<div class="dh ${i==HOY?'hoy':''}">${d}${i==HOY?' · hoy':''}</div>`).join('')+'<div class="hrs">'+Array.from({length:ROWS},(_,i)=>`<span>${H0+i}:00</span>`).join('')+'</div>'+dias.map((d,i)=>`<div class="col ${i==HOY?'hoy':''}" data-d="${i}"><div class="grid-l"></div></div>`).join('');
+const cols=[...cal.querySelectorAll('.col')];
+function chip(d,h,n,b,ok,cls,delay){const el=document.createElement('div');el.className='tv-ev '+(cls||'');el.dataset.b=b;el.style.cssText=`top:${(h-H0)*52+2}px;height:46px;--c:${B[b][0]};--c2:${B[b][1]};--d:${delay||0}s`;el.innerHTML=`<b>${hh(h)}</b>${n} <span>· ${b}</span>`+(ok?'<i class="tv-ok"></i>':'');el.title=`${n}, ${hh(h)} con ${b}`;cols[d].append(el);return el}
+let pintado=false;function pintar(){if(pintado)return;pintado=true;E.forEach((e,i)=>chip(e[0],e[1],e[2],e[3],e[4],'',reduce?0:i*.04))}
+// filtro por barbero
+let sel='Todos';fil.innerHTML=['Todos',...Object.keys(B)].map(b=>`<button aria-pressed="${b=='Todos'}" data-b="${b}">${B[b]?`<i style="background:${B[b][0]}"></i>`:''}${b}</button>`).join('');
+fil.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;sel=t.dataset.b;for(const x of fil.children)x.setAttribute('aria-pressed',x===t);cal.querySelectorAll('.tv-ev').forEach(v=>v.classList.toggle('tv-off',sel!='Todos'&&v.dataset.b!=sel))});
+// línea de ahora en hoy
+const ahora=document.createElement('div');ahora.className='ahora';ahora.style.top=(12.6-H0)*52+'px';cols[HOY].append(ahora);
+// contadores, toast y reservas nuevas
+const nC=document.getElementById('nCitas'),nF=document.getElementById('nConf'),toast=document.getElementById('toast');
+const pulso=id=>{const k=document.getElementById(id);k.classList.remove('pulso');void k.offsetWidth;k.classList.add('pulso')};
+function aviso(color,ic,txt){toast.querySelector('i').style.background=color;toast.querySelector('i').textContent=ic;toast.querySelector('span').innerHTML=txt;toast.classList.add('tv-ver');clearTimeout(aviso.t);aviso.t=setTimeout(()=>toast.classList.remove('tv-ver'),2800)}
+let ni=0;function reserva(){const r=NUEVAS[ni++%NUEVAS.length];if(cols[r[0]].querySelector(`[data-n="${r[2]}"]`))return confirma();const el=chip(r[0],r[1],r[2],r[3],0,'nuevo');el.dataset.n=r[2];if(sel!='Todos'&&r[3]!=sel)el.classList.add('tv-off');setTimeout(()=>el.classList.remove('nuevo'),2200);nC.textContent=+nC.textContent+1;pulso('k1');aviso('#e9a23b','+',`<b>Nueva cita</b> · ${r[2]}, ${dias[r[0]]} ${hh(r[1])}<br><span style="opacity:.7">Reservó desde tu página</span>`)}
+function confirma(){const p=[...cal.querySelectorAll('.tv-ev:not(:has(.tv-ok))')];if(!p.length)return;const el=p[Math.floor(Math.random()*p.length)];el.insertAdjacentHTML('beforeend','<i class="tv-ok"></i>');nF.textContent=+nF.textContent+1;pulso('k2');aviso('#25a35a','✓',`<b>${el.title.split(',')[0]} confirmó</b><br><span style="opacity:.7">Respondió 1 al recordatorio de WhatsApp</span>`)}
+let loop;const win=document.getElementById('win'),verde=document.getElementById('tv-panel');
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v){pintar();if(!reduce&&!loop){let k=0;loop=setInterval(()=>(k++%2?confirma:reserva)(),3600)}}else{clearInterval(loop);loop=null}},{threshold:.25}).observe(verde);
+// inclinación: se endereza al bajar y sigue al mouse
+function tilt(){const r=verde.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9)));win.style.setProperty('--rx',(1-p)*16+'deg')}
+if(!reduce){addEventListener('scroll',tilt,{passive:true});tilt();verde.addEventListener('pointermove',e=>{const r=verde.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;win.style.setProperty('--ry',(x-.5)*5+'deg');verde.style.setProperty('--gx',x*100+'%');verde.style.setProperty('--gy',y*100+'%')})}
+// ---------- teléfono ----------
+const P=[['Te encuentra','Desde Google, Instagram o WhatsApp','Encuentra tu negocio y elige con quién quiere su cita.',[50,62]],['Elige día y hora','Las ocupadas salen tachadas','Ve solo las horas libres y aparta la que le queda.',[78,44]],['Cita apartada','Sin llamadas ni cuenta','Recibe su confirmación con fecha, hora y dirección.',[50,80]],['Su recordatorio','Un WhatsApp un día antes','Responde 1 y su cita queda confirmada en tu agenda.',[86,92]]];
+const pasos=document.getElementById('pasos'),imgs=[...document.querySelectorAll('#scr img')],frase=document.getElementById('frase'),dedo=document.getElementById('dedo');
+pasos.innerHTML=P.map((p,i)=>`<button class="paso ${i?'':'tv-on'}" data-i="${i}"><span class="n">${i+1}</span><b>${p[0]}</b><small>${p[1]}</small><span class="bar"></span></button>`).join('');
+const bts=[...pasos.children];let cur=0,auto;
+function ir(i,manual){cur=i;bts.forEach((b,k)=>{b.classList.toggle('tv-on',k==i);b.querySelector('.bar').style.animation='none';void b.offsetWidth;b.querySelector('.bar').style.animation=''});imgs.forEach((m,k)=>m.classList.toggle('tv-on',k==i));frase.textContent=P[i][2];
+if(!reduce){dedo.style.left=P[i][3][0]+'%';dedo.style.top=P[i][3][1]+'%';dedo.style.marginLeft=dedo.style.marginTop='-22px';dedo.classList.remove('tap');void dedo.offsetWidth;dedo.classList.add('tap')}
+document.querySelectorAll('.flota').forEach((f,k)=>f.classList.toggle('dim',k!=Math.min(2,i==3?2:i==2?1:0)));
+clearTimeout(auto);if(!reduce&&!manual)auto=setTimeout(()=>ir((cur+1)%4),4500)}
+pasos.addEventListener('click',e=>{const b=e.target.closest('.paso');if(b){ir(+b.dataset.i,true);clearTimeout(auto);auto=setTimeout(()=>ir((cur+1)%4),9000)}});
+pasos.addEventListener('keydown',e=>{if(e.key=='ArrowDown'||e.key=='ArrowRight'){e.preventDefault();ir((cur+1)%4,true);bts[cur].focus()}if(e.key=='ArrowUp'||e.key=='ArrowLeft'){e.preventDefault();ir((cur+3)%4,true);bts[cur].focus()}});
+const cli=document.getElementById('cliente'),tel=document.getElementById('tel'),fl=[...document.querySelectorAll('.flota')];
+new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!auto)ir(cur)}else{clearTimeout(auto);auto=null}},{threshold:.3}).observe(cli);
+if(!reduce)cli.addEventListener('pointermove',e=>{const r=tel.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;tel.style.setProperty('--try',x*30+'deg');tel.style.setProperty('--trx',-y*18+'deg');fl.forEach(f=>{const k=+f.dataset.k;f.style.setProperty('--fx',x*60*k+'px');f.style.setProperty('--fy',y*60*k+'px')})});
+document.getElementById('verAgenda').addEventListener('click',()=>setTimeout(reserva,700));
+}</script>
 </section>
 
 <section class="band alt" id="ejemplos">
