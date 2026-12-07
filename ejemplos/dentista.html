@@ -126,6 +126,8 @@ footer .w{display:grid;gap:16px}
 footer .t3{color:var(--ink-sub)}
 footer details summary{cursor:pointer}
 footer details p{margin-top:8px;max-width:60ch;color:var(--ink-sub)}
+.wa-fija{display:none}
+@media(max-width:700px){.wa-fija{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.wa-fija a{flex:1}body{padding-bottom:76px}#demo-nota{bottom:88px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -219,6 +221,7 @@ footer details p{margin-top:8px;max-width:60ch;color:var(--ink-sub)}
   <details><summary>Aviso de privacidad</summary><p>Ejemplo: el consultorio usa tu nombre y tu WhatsApp solo para tu cita y su recordatorio. La agenda no guarda diagnósticos ni historial clínico. Para borrar tus datos, escribe al WhatsApp del consultorio.</p></details>
   <p class="t3">Consultorio ficticio. Fotos generadas para este ejemplo. Página hecha por <a href="../index.html">Nuvantia</a>.</p>
 </div></footer>
+<div class="wa-fija"><a class="btn" href="#agenda">Agendar</a><a class="btn2" href="#" data-demo>WhatsApp</a></div>
 <script src="reserva.js" defer></script>
 </body>
 </html>

@@ -112,6 +112,8 @@ footer{padding-block:48px;font-size:16px;color:var(--ink2)}
 footer .w{display:grid;gap:16px}
 footer details summary{cursor:pointer}
 footer details p{margin-top:8px;max-width:60ch}
+.wa-fija{display:none}
+@media(max-width:700px){.wa-fija{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.wa-fija a{flex:1}body{padding-bottom:76px}#demo-nota{bottom:88px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -178,6 +180,7 @@ footer details p{margin-top:8px;max-width:60ch}
   <details><summary>Aviso de privacidad</summary><p>Ejemplo: el taller usa tu nombre, tu teléfono y las fotos que mandas solo para cotizar y hacer tu trabajo. No los comparte. Para borrarlos, escribe al WhatsApp del taller.</p></details>
   <p class="t3">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Carpenter_working_on_an_item_4.jpg">Kambai Akau</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Wooden_chairs_in_workshop_awaiting_restoration_and_repair_in_a_rustic_setting.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Germany_Plane-with-wood-shavings-01.jpg">CEphoto, Uwe Aranas</a> (CC BY-SA 3.0), en Wikimedia Commons. Página hecha por <a href="../index.html">Nuvantia</a>.</p>
 </div></footer>
+<div class="wa-fija"><a class="btn" href="#" data-demo>Cotizar por WhatsApp</a></div>
 <script src="reserva.js" defer></script>
 </body>
 </html>
