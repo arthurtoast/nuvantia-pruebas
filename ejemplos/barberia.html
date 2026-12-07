@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;500&display=swap">
 <style>
+.salto{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none}.salto:focus{top:12px}
 .btn,.btn2,button,label{touch-action:manipulation}
 /* Estilo: clásico (menú de estilos de Nuvantia), ajustado al negocio.
    Producto: barbería de barrio en Mitras Centro; cortes y barba para hombres que quieren llegar y sentarse.
@@ -128,6 +129,7 @@ footer details p{margin-top:8px;max-width:60ch}
 </style>
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="demo"><div class="w"><span>Página de ejemplo hecha por Nuvantia. El negocio, los precios y los datos son ficticios.</span><a href="../index.html">¿Quieres una así?</a></div></div>
 <p id="demo-nota" hidden tabindex="-1" role="status">En la página real, este botón abre el WhatsApp, la llamada o el mapa del negocio.</p>
 
@@ -136,7 +138,7 @@ footer details p{margin-top:8px;max-width:60ch}
   <a class="btn" href="#reserva">Reservar</a>
 </div></header>
 
-<main>
+<main id="contenido">
 <section class="hero">
   <img class="foto" src="img/barberia-hero.webp" width="1600" height="900" alt="Barbero haciendo un desvanecido a un cliente en un sillón de cuero vino, con luz cálida de foco" fetchpriority="high">
   <div class="w">

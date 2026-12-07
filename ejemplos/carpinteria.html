@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
+.salto{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none}.salto:focus{top:12px}
 .btn,.btn2,button,label{touch-action:manipulation}
 /* Estilo: editorial (menú de estilos de Nuvantia), ajustado al negocio.
    Producto: taller de carpintería en Santa Catarina; cocinas, closets y restauración a medida para casas de la zona.
@@ -115,6 +116,7 @@ footer details p{margin-top:8px;max-width:60ch}
 </style>
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="demo"><div class="w"><span>Página de ejemplo hecha por Nuvantia. El taller y sus datos son ficticios.</span><a href="../index.html">¿Quieres una así?</a></div></div>
 <p id="demo-nota" hidden tabindex="-1" role="status">En la página real, este botón abre el WhatsApp, la llamada o el mapa del taller.</p>
 
@@ -123,7 +125,7 @@ footer details p{margin-top:8px;max-width:60ch}
   <nav aria-label="Principal"><a href="#trabajos">Trabajos</a><a href="#como">Cómo trabajamos</a><a href="#taller">Taller</a><a class="btn" href="#" data-demo>Cotizar</a></nav>
 </div></header>
 
-<main>
+<main id="contenido">
 <section class="hero">
   <img src="img/carpinteria-taller.webp" width="1600" height="1067" alt="Carpintero marcando con lápiz y escuadra una tabla oscura sobre su banco de trabajo" fetchpriority="high">
   <div class="caja">

@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap">
 <style>
+.salto{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none}.salto:focus{top:12px}
 .btn,.btn2,button,label{touch-action:manipulation}
 /* Estilo: suizo (menú de estilos de Nuvantia), ajustado al negocio.
    Producto: consultorio dental de una doctora en Cumbres; valoración, limpieza y tratamientos para familias.
@@ -129,6 +130,7 @@ footer details p{margin-top:8px;max-width:60ch;color:var(--ink-sub)}
 </style>
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="demo"><div class="w"><span>Página de ejemplo hecha por Nuvantia. El consultorio, la doctora, los precios y los datos son ficticios.</span><a href="../index.html">¿Quieres una así?</a></div></div>
 <p id="demo-nota" hidden tabindex="-1" role="status">En la página real, este botón abre el WhatsApp, la llamada o el mapa del consultorio.</p>
 
@@ -137,7 +139,7 @@ footer details p{margin-top:8px;max-width:60ch;color:var(--ink-sub)}
   <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#primera">Primera cita</a><a href="#datos">Horario</a><a class="btn" href="#agenda">Agendar</a></nav>
 </div></header>
 
-<main>
+<main id="contenido">
 <section class="hero"><div class="w">
   <h1>Tu dentista en Cumbres</h1>
   <div class="rej">
