@@ -296,7 +296,7 @@ footer p+p,footer p+.pie{margin-top:8px}footer a{color:inherit}.pie{display:flex
 /* Rejilla plana: sin tarjeta, línea de tinta arriba (como renglón de libreta). Para listas de ideas cortas. */
 .cuatro{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .plano>div{border-top:1px solid var(--ink);padding-top:20px}
-.ejemplos a{text-decoration:none;display:grid;gap:16px}.ejemplos a:hover h3{text-decoration:underline}.ejemplos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:var(--r-el);border:1px solid var(--line)}.ejemplos>div{display:grid;gap:8px;align-content:start}.ejemplos+.t3{margin-top:32px}.plano>div h3+p{margin-top:8px}
+.ejemplos a{text-decoration:none;display:grid;gap:16px}.ejemplos a:hover h3{text-decoration:underline}.ejemplos h3::after{content:"→"/"";display:inline-block;margin-left:8px;color:var(--ac);transition:transform .2s var(--ease)}.ejemplos a:hover h3::after{transform:translateX(4px)}.ejemplos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:var(--r-el);border:1px solid var(--line)}.ejemplos>div{display:grid;gap:8px;align-content:start}.ejemplos+.t3{margin-top:32px}.plano>div h3+p{margin-top:8px}
 /* Preguntas: título fijo a la izquierda, lista a la derecha */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px;align-items:start}
 .faq .head{position:sticky;top:96px}
